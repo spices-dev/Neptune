@@ -25,6 +25,8 @@
 #include "Device/Graphics/Backend/Vulkan/Extension/MemoryBudget.h"
 #include "Core/Memory/Enum.h"
 
+#include <vk_mem_alloc.h>
+
 namespace Neptune::Vulkan {
 
 	namespace {
