@@ -11,8 +11,10 @@
 #include "Core/Core.h"
 #include "Unit.h"
 
-#include <vk_mem_alloc.h>
 #include <variant>
+
+typedef struct VmaAllocator_T* VmaAllocator;
+typedef struct VmaAllocation_T* VmaAllocation;
 
 namespace Neptune::Vulkan::Unit {
 

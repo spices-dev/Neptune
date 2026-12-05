@@ -11,6 +11,8 @@
 #include "Image.h"
 #include "Device/Graphics/Backend/Vulkan/Infrastructure/MemoryAllocator.h"
 
+#include <vk_mem_alloc.h>
+
 namespace Neptune::Vulkan::Unit {
 
 	Image::~Image()
