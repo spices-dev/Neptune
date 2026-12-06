@@ -102,6 +102,7 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::IPushDescriptor>                   (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IDisplay>                          (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IDisplayControl>                   (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::IFullScreen>                       (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IHeadlessSurface>                  (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IToolingInfo>                      (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IFrameBoundary>                    (Extension::EExtensionState::Extent);          // @brief Done.
@@ -110,13 +111,6 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::ICooperativeMatrixMaintenance1>    (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IImageTilingControl>               (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IPerformanceQuery>                 (Extension::EExtensionState::Extent);
-        
-#ifdef NP_PLATFORM_WINDOWS
-        
-        m_Context->Registry<Extension::IFullScreen>                       (Extension::EExtensionState::Extent);
-        
-#endif
-        
 	}
 	
 	SP<Extensions> Extensions::Copy() const

@@ -19,12 +19,7 @@ namespace Neptune::Vulkan::Extension {
 
         if (IsCoreExtension<decltype(*this)>()) return;
         
-#ifdef NP_PLATFORM_WINDOWS
-        
-        AddDeviceExtensions(VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME);
-        
-#endif
-        
+        AddDeviceExtensions("VK_EXT_full_screen_exclusive");
     }
 
 }
