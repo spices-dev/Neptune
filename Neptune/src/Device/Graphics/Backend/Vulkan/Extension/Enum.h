@@ -72,6 +72,9 @@ namespace Neptune::Vulkan {
         ToolingInfo,                                // @brief ToolingInfo.
         FrameBoundary,                              // @brief FrameBoundary.
         IncrementalPresent,                         // @brief IncrementalPresent.
+        CooperativeMatrix,                          // @brief CooperativeMatrix.
+        CooperativeMatrixMaintenance1,              // @brief CooperativeMatrixMaintenance1.
+        ImageTilingControl,                         // @brief ImageTilingControl.
 
         Count
     };
@@ -141,6 +144,9 @@ namespace Neptune::Vulkan {
             case ToolingInfo:                     return "ToolingInfo";
             case FrameBoundary:                   return "FrameBoundary";
             case IncrementalPresent:              return "IncrementalPresent";
+            case CooperativeMatrix:               return "CooperativeMatrix";
+            case CooperativeMatrixMaintenance1:   return "CooperativeMatrixMaintenance1";
+            case ImageTilingControl:              return "ImageTilingControl";
             default:                              return "NonNamed";
         }
     }

@@ -13,6 +13,8 @@
 #include "Device/Graphics/Backend/Vulkan/Infrastructure/MemoryAllocator.h"
 #include "Device/Graphics/Backend/Vulkan/Infrastructure/PhysicalDevice.h"
 #include "Device/Graphics/Backend/Vulkan/Infrastructure/Device.h"
+#include "Device/Graphics/Backend/Vulkan/Infrastructure/Extensions.h"
+#include "Device/Graphics/Backend/Vulkan/Extension/ImageTilingControl.h"
 
 namespace Neptune::Vulkan::Resource {
 
@@ -25,15 +27,25 @@ namespace Neptune::Vulkan::Resource {
 		DEBUGUTILS_SETOBJECTNAME(m_Image, "Image")
 	}
 
-	void Image::CreateImage(const VkImageCreateInfo& info, VkMemoryPropertyFlags properties)
+	void Image::CreateImage(VkImageCreateInfo& info, VkMemoryPropertyFlags properties)
 	{
 		NEPTUNE_PROFILE_ZONE
 
-		m_Format                     = info.format;
-		m_LayerCount                 = info.arrayLayers;
-		m_Width                      = info.extent.width;
-		m_Height                     = info.extent.height;
-		 
+		m_Format                                         = info.format;
+		m_LayerCount                                     = info.arrayLayers;
+		m_Width                                          = info.extent.width;
+		m_Height                                         = info.extent.height;
+		
+		VkImageTilingControlCreateInfoEXT                  tilingControl{};
+		if (info.tiling == VK_IMAGE_TILING_OPTIMAL && GetContext().Get<IExtensions>()->GetContext()->Has<Extension::IImageTilingControl>())
+		{
+			tilingControl.sType                          = VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT;
+			tilingControl.tilingControl                  = VK_IMAGE_TILING_CONTROL_MIN_SIZE_EXT;
+			tilingControl.pNext                          = info.pNext;
+			
+			info.pNext                                   = &tilingControl;
+		}
+		
 		GetContext().Has<IMemoryAllocator>() ? 
 		m_Image.CreateImage(GetContext().Get<IMemoryAllocator>()->Handle(), info, properties) : 
 		m_Image.CreateImage(GetContext().Get<IPhysicalDevice>()->Handle(), GetContext().Get<IDevice>()->Handle(), info, properties);

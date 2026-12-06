@@ -107,6 +107,9 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::IToolingInfo>                      (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IFrameBoundary>                    (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IIncrementalPresent>               (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::ICooperativeMatrix>                (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::ICooperativeMatrixMaintenance1>    (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::IImageTilingControl>               (Extension::EExtensionState::Extent);
 	}
 	
 	SP<Extensions> Extensions::Copy() const

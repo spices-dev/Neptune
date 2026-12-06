@@ -57,7 +57,7 @@ namespace Neptune::Vulkan::Resource {
 		* @param[in] info VkImageCreateInfo.
 		* @param[in] properties VkMemoryPropertyFlags.
 		*/
-		void CreateImage(const VkImageCreateInfo& info, VkMemoryPropertyFlags properties);
+		void CreateImage(VkImageCreateInfo& info, VkMemoryPropertyFlags properties);
 
 		/**
 		* @brief Create Image View.

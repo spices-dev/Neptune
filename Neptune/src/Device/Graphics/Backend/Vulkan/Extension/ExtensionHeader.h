@@ -65,5 +65,8 @@
 #include "ToolingInfo.h"
 #include "FrameBoundary.h"
 #include "IncrementalPresent.h"
+#include "CooperativeMatrix.h"
+#include "CooperativeMatrixMaintenance1.h"
+#include "ImageTilingControl.h"
 
 #endif
