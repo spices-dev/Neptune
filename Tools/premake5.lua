@@ -1,3 +1,8 @@
+group "Tools"
+group "VkICD"
+    include "VkICD"
+group ""
 group "VkLayer"
     include "VkLayer"
+group ""
 group ""

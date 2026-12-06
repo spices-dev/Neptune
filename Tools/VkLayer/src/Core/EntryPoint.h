@@ -45,7 +45,11 @@ extern "C" {
             return VK_ERROR_INITIALIZATION_FAILED;
         }
 
-        pVersionStruct->loaderLayerInterfaceVersion  = LayerInterfaceVersion;
+        if (pVersionStruct->loaderLayerInterfaceVersion > LayerInterfaceVersion)
+        {
+            pVersionStruct->loaderLayerInterfaceVersion = LayerInterfaceVersion;
+        }
+
         pVersionStruct->pfnGetInstanceProcAddr       = vkGetInstanceProcAddr;
         pVersionStruct->pfnGetDeviceProcAddr         = vkGetDeviceProcAddr;
         pVersionStruct->pfnGetPhysicalDeviceProcAddr = nullptr;

@@ -125,7 +125,7 @@ namespace Neptune::Vulkan::Resource {
 		/**
 		* @brief Get Queue Semaphore Handle.
 		*
-		* @param[in] index Queue index.
+		* @param[in] index Image index.
 		* 
 		* @return Returns Queue Semaphore Handle.
 		*/

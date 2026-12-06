@@ -1,0 +1,7 @@
+{
+    "file_format_version": "1.2.0",
+    "ICD": {
+        "library_path": ".\\VK_ICD_NEPTUNE_software.dll",
+        "api_version": "1.4.0"
+    }
+}
