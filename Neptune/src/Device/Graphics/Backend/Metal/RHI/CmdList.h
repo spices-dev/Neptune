@@ -214,7 +214,6 @@ namespace Neptune::Metal {
 	protected:
 
 		uint32_t                      m_FrameIndex     = 0;                                     // @brief Frame index.
-		uint32_t                      m_ImageIndex     = 0;                                     // @brief Image index.
 
 		SP<Unit::CommandEncoder>      m_CommandEncoder = nullptr;                               // @brief CommandEncoder reference.
 		RenderPass*                   m_RenderPass     = nullptr;                               // @brief RenderPass reference.

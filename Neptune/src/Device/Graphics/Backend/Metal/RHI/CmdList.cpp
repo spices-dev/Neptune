@@ -19,7 +19,6 @@ namespace Neptune::Metal {
 		NEPTUNE_PROFILE_ZONE
 
 		m_FrameIndex = clock.m_FrameIndex;
-		m_ImageIndex = clock.m_ImageIndex;
 	}
 
 	void CmdList::SetComputeCmdList(const Data::Clock& clock)
@@ -27,7 +26,6 @@ namespace Neptune::Metal {
 		NEPTUNE_PROFILE_ZONE
 		
 		m_FrameIndex = clock.m_FrameIndex;
-		m_ImageIndex = clock.m_ImageIndex;
 	}
 	
 	void* CmdList::GetCommandList() const
