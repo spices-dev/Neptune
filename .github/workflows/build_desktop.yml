@@ -65,7 +65,7 @@ jobs:
     env:
 
       # Vulakn SDK Version
-      VULKAN_SDK_VERSION: "1.4.357.0"
+      VULKAN_SDK_VERSION: "1.4.363.0"
 
     # Build Steps
     steps:

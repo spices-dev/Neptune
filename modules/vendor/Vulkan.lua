@@ -3,7 +3,7 @@
 -- @author Spices.
 
 -- Default Version
-local default_version = "1.4.357.0"
+local default_version = "1.4.363.0"
 
 -- @brief Get Vulkan SDK Path.
 --
