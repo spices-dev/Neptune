@@ -75,6 +75,7 @@ namespace Neptune::Vulkan {
         CooperativeMatrix,                          // @brief CooperativeMatrix.
         CooperativeMatrixMaintenance1,              // @brief CooperativeMatrixMaintenance1.
         ImageTilingControl,                         // @brief ImageTilingControl.
+        PerformanceQuery,                           // @brief PerformanceQuery.
 
         Count
     };
@@ -147,6 +148,7 @@ namespace Neptune::Vulkan {
             case CooperativeMatrix:               return "CooperativeMatrix";
             case CooperativeMatrixMaintenance1:   return "CooperativeMatrixMaintenance1";
             case ImageTilingControl:              return "ImageTilingControl";
+            case PerformanceQuery:                return "PerformanceQuery";
             default:                              return "NonNamed";
         }
     }

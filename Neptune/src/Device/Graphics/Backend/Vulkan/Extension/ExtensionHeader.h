@@ -68,5 +68,6 @@
 #include "CooperativeMatrix.h"
 #include "CooperativeMatrixMaintenance1.h"
 #include "ImageTilingControl.h"
+#include "PerformanceQuery.h"
 
 #endif

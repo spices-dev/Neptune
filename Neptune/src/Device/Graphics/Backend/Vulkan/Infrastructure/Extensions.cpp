@@ -110,6 +110,7 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::ICooperativeMatrix>                (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::ICooperativeMatrixMaintenance1>    (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IImageTilingControl>               (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::IPerformanceQuery>                 (Extension::EExtensionState::Extent);
 	}
 	
 	SP<Extensions> Extensions::Copy() const
