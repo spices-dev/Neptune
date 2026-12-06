@@ -1,4 +1,4 @@
-﻿/**
+/**
 * @file SwapChain.cpp.
 * @brief The SwapChain Class Implementation.
 * @author Spices.
@@ -409,7 +409,7 @@ namespace Neptune::Vulkan::Resource {
 			rect.extent                          = { 0, 0 };
 			rect.layer                           = 0;
     		
-    		region.rectangleCount                = 1;
+    		region.rectangleCount                = 0;
 			region.pRectangles                   = &rect;
     		
     		regions.sType                        = VK_STRUCTURE_TYPE_PRESENT_REGIONS_KHR;
