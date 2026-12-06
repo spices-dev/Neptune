@@ -154,18 +154,15 @@ namespace Neptune::Vulkan {
 			
 			waitInfo.emplace_back(waitInfo1);
 			
-			VkSemaphoreSubmitInfo                  signalInfo0{};
-			signalInfo0.sType                    = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO;
-			signalInfo0.stageMask                = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
-			signalInfo0.semaphore                = context.Get<IGraphicTimeLine>()->Semaphore(clock.m_FrameId);
-			signalInfo0.value                    = clock.m_FrameId;
+			auto signalInfo = context.Get<IPresenter>()->GetSignalInfo(clock.m_FrameId);
 
 			VkSemaphoreSubmitInfo                  signalInfo1{};
 			signalInfo1.sType                    = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO;
 			signalInfo1.stageMask                = VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
-			signalInfo1.semaphore                = context.Get<IGraphicQueueSemaphore>()->Handle(clock.m_FrameId);
+			signalInfo1.semaphore                = context.Get<IGraphicTimeLine>()->Semaphore(clock.m_FrameId);
+			signalInfo1.value                    = clock.m_FrameId;
 			
-			VkSemaphoreSubmitInfo signalInfo[]   = { signalInfo0, signalInfo1 };
+			signalInfo.emplace_back(signalInfo1);
 			
 			VkCommandBufferSubmitInfo              commandInfo{};
 			commandInfo.sType                    = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO;
@@ -173,12 +170,12 @@ namespace Neptune::Vulkan {
 
 			VkSubmitInfo2                          submitInfo{};
 			submitInfo.sType                     = VK_STRUCTURE_TYPE_SUBMIT_INFO_2;
-			submitInfo.waitSemaphoreInfoCount    = waitInfo.size();
+			submitInfo.waitSemaphoreInfoCount    = static_cast<uint32_t>(waitInfo.size());
 			submitInfo.pWaitSemaphoreInfos       = waitInfo.data();
 			submitInfo.commandBufferInfoCount    = 1;
 			submitInfo.pCommandBufferInfos       = &commandInfo;
-			submitInfo.signalSemaphoreInfoCount  = 2;
-			submitInfo.pSignalSemaphoreInfos     = signalInfo;
+			submitInfo.signalSemaphoreInfoCount  = static_cast<uint32_t>(signalInfo.size());
+			submitInfo.pSignalSemaphoreInfos     = signalInfo.data();
 
 			context.Get<IGraphicQueue>()->Submit(submitInfo, context.Get<IGraphicTimeLine>()->Fence(clock.m_FrameId));
 
@@ -190,8 +187,6 @@ namespace Neptune::Vulkan {
 
 			VkPresentInfoKHR                       presentInfo{};
 			presentInfo.sType                    = VK_STRUCTURE_TYPE_PRESENT_INFO_KHR;
-			presentInfo.waitSemaphoreCount       = 1;
-			presentInfo.pWaitSemaphores          = &context.Get<IGraphicQueueSemaphore>()->Handle(clock.m_FrameId);
 			presentInfo.pResults                 = nullptr;
 
 			auto result = context.Get<IPresenter>()->Present(presentInfo, clock.m_FrameId);

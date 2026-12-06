@@ -10,6 +10,7 @@
 
 #include "Core/Core.h"
 #include "Device/Graphics/Backend/Vulkan/Unit/SwapChain.h"
+#include "Device/Graphics/Backend/Vulkan/Unit/Semaphore.h"
 #include "Device/Graphics/Backend/Vulkan/Resource/Image.h"
 #include "Device/Graphics/Backend/Vulkan/Resource/SwapChainFence.h"
 
@@ -99,6 +100,38 @@ namespace Neptune::Vulkan::Resource {
 		const Unit::Image::Handle& GetImage(uint32_t index) const { return m_SwapChainImage[index]->Handle(); }
 		
 		/**
+		* @brief Get Image Index.
+		* 
+		* @return Returns ImageIndex.
+		*/
+		uint32_t GetImageIndex() const { return m_ImageIndex; }
+		
+		/**
+		* @brief Get Image Index.
+		* 
+		* @return Returns ImageIndex.
+		*/
+		uint32_t& GetImageIndex() { return m_ImageIndex; }
+		
+		/**
+		* @brief Get Image Semaphore Handle.
+		*
+		* @param[in] index Image index.
+		* 
+		* @return Returns Image Semaphore Handle.
+		*/
+		const Unit::Semaphore::Handle& GetImageSemaphore(uint32_t index) const { return m_ImageSemaphores[index]->GetHandle(); }
+		
+		/**
+		* @brief Get Queue Semaphore Handle.
+		*
+		* @param[in] index Queue index.
+		* 
+		* @return Returns Queue Semaphore Handle.
+		*/
+		const Unit::Semaphore::Handle& GetQueueSemaphore(uint32_t index) const { return m_QueueSemaphores[index]->GetHandle(); }
+		
+		/**
 		* @brief Present to surface.
 		*
 		* @param[in] info VkPresentInfoKHR.
@@ -125,12 +158,14 @@ namespace Neptune::Vulkan::Resource {
 		
 	private:
 		
-		UP<Unit::SwapChain>                        m_SwapChain;                     // @brief This SwapChain.
-		std::vector<UP<Resource::Image>>           m_SwapChainImage;                // @brief Container of SwapChainImage.
-		std::vector<UP<Resource::SwapChainFence>>  m_SwapChainImageFence;           // @brief Container of SwapChainFence.
-		PresentTimingState                         m_PresentTimingState;            // @brief PresentTimingState.
-		uint64_t                                   m_TargetFrameInterval = 0;       // @brief Target image present duration in ns.
-
+		UP<Unit::SwapChain>                                  m_SwapChain;                     // @brief This SwapChain.
+		std::vector<UP<Resource::Image>>                     m_SwapChainImage;                // @brief Container of SwapChainImage.
+		std::vector<UP<Resource::SwapChainFence>>            m_SwapChainImageFence;           // @brief Container of SwapChainFence.
+		std::array<UP<Unit::Semaphore>, MaxFrameInFlight>    m_ImageSemaphores;               // @brief Image Semaphores.
+		std::vector<UP<Unit::Semaphore>>                     m_QueueSemaphores;               // @brief Queue Semaphores.
+		uint32_t                                             m_ImageIndex = 0;                // @brief SwapChainImage Index.
+		PresentTimingState                                   m_PresentTimingState;            // @brief PresentTimingState.
+		uint64_t                                             m_TargetFrameInterval = 0;       // @brief Target image present duration in ns.
 	};
 
 }

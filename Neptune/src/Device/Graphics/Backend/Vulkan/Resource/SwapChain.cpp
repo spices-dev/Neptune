@@ -205,6 +205,31 @@ namespace Neptune::Vulkan::Resource {
     			m_SwapChainImageFence.emplace_back(std::move(fence));
     		}
     	}
+    	
+    	VkSemaphoreCreateInfo              semaphoreInfo {};
+    	semaphoreInfo.sType              = VK_STRUCTURE_TYPE_SEMAPHORE_CREATE_INFO;
+
+    	for (uint32_t i = 0; i < MaxFrameInFlight; ++i)
+    	{
+    		auto semaphore = CreateUP<Unit::Semaphore>();
+
+    		semaphore->CreateSemaphore(GetContext().Get<IDevice>()->Handle(), semaphoreInfo);
+
+    		DEBUGUTILS_SETOBJECTNAME(*semaphore, "SwapChainImageSemaphore")
+
+			m_ImageSemaphores[i] = std::move(semaphore);
+    	}
+    	
+    	for (uint32_t i = 0; i < count; ++i)
+    	{
+    		auto semaphore = CreateUP<Unit::Semaphore>();
+
+    		semaphore->CreateSemaphore(GetContext().Get<IDevice>()->Handle(), semaphoreInfo);
+
+    		DEBUGUTILS_SETOBJECTNAME(*semaphore, "SwapChainQueueSemaphore")
+
+			m_QueueSemaphores.emplace_back(std::move(semaphore));
+    	}
     }
 
 	void SwapChain::PollPresentTiming()

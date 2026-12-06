@@ -18,7 +18,6 @@
 #include "MemoryAllocator.h"
 #include "ThreadQueue.h"
 #include "Presenter.h"
-#include "Semaphore.h"
 #include "DebugUtilsObject.h"
 #include "CommandPool.h"
 #include "CommandBuffer.h"

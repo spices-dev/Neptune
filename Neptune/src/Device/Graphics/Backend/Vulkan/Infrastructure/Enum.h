@@ -43,8 +43,6 @@ namespace Neptune::Vulkan {
 
         GraphicTimeLine,                     // @brief GraphicTimeLine.
         ComputeTimeLine,                     // @brief ComputeTimeLine.
-        
-        GraphicQueueSemaphore,               // @brief Main Thread Graphic QueueSemaphore.
                                              
         GraphicCommandPool,                  // @brief Main Thread Graphic CommandPool.
         GraphicCommandBuffer,                // @brief Main Thread Graphic CommandBuffer.
@@ -93,7 +91,6 @@ namespace Neptune::Graphic::Common {
         { Vulkan::EInfrastructure::Presenter,                     { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::Surface, Vulkan::EInfrastructure::PresentQueue, Vulkan::EInfrastructure::GarbageCollection } },
         { Vulkan::EInfrastructure::GraphicTimeLine,               { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::GraphicQueue } },
         { Vulkan::EInfrastructure::ComputeTimeLine,               { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::ComputeQueue } },
-        { Vulkan::EInfrastructure::GraphicQueueSemaphore,         { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::GraphicQueue } },
         { Vulkan::EInfrastructure::GraphicCommandPool,            { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::GraphicQueue } },
         { Vulkan::EInfrastructure::GraphicCommandBuffer,          { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::GraphicCommandPool } },
         { Vulkan::EInfrastructure::ComputeCommandPool,            { Vulkan::EInfrastructure::Device, Vulkan::EInfrastructure::ComputeQueue } },

@@ -27,15 +27,6 @@ namespace Neptune::Vulkan {
 	class Presenter : public Infrastructure
 	{
 	public:
-		
-		struct Item 
-		{
-			UP<Resource::SwapChain>                           swapChain;             // @brief Item SwapChain.
-			std::array<UP<Unit::Semaphore>, MaxFrameInFlight> semaphores;            // @brief Item Semaphores.
-			uint32_t                                          imageIndex = 0;        // @brief Item SwapChainImage Index.
-		};
-		
-	public:
 
 		/**
 		* @brief Constructor Function.
@@ -57,7 +48,7 @@ namespace Neptune::Vulkan {
 		* 
 		* @return Returns Unit Handle.
 		*/
-		const Unit::SwapChain::Handle& Handle(EPresenter position) const { return m_Presenters[static_cast<uint8_t>(position)]->swapChain->Handle(); }
+		const Unit::SwapChain::Handle& Handle(EPresenter position) const { return m_SwapChains[static_cast<uint8_t>(position)]->Handle(); }
 
 		/**
 		* @brief Get Resource Handle.
@@ -66,7 +57,7 @@ namespace Neptune::Vulkan {
 		* 
 		* @return Returns Resource Handle.
 		*/
-		const Resource::SwapChain& IHandle(EPresenter position) const { return *m_Presenters[static_cast<uint8_t>(position)]->swapChain; }
+		const Resource::SwapChain& IHandle(EPresenter position) const { return *m_SwapChains[static_cast<uint8_t>(position)]; }
 		
 		/**
 		* @brief Get ImageIndex.
@@ -75,7 +66,7 @@ namespace Neptune::Vulkan {
 		* 
 		* @return Returns ImageIndex.
 		*/
-		uint32_t ImageIndex(EPresenter position) const { return m_Presenters[static_cast<uint8_t>(position)]->imageIndex; }
+		uint32_t ImageIndex(EPresenter position) const { return m_SwapChains[static_cast<uint8_t>(position)]->GetImageIndex(); }
 		
 		/**
 		* @brief Get Unit ImageView Handle.
@@ -109,7 +100,7 @@ namespace Neptune::Vulkan {
 		*
 		* @param[in] iter Iter function.
 		*/
-		void View(const std::function<void(EPresenter position, Item* item)>& iter) const;
+		void View(const std::function<void(EPresenter position, Resource::SwapChain* item)>& iter) const;
 		
 		/**
 		* @brief Get Next SwapChain Image.
@@ -121,13 +112,22 @@ namespace Neptune::Vulkan {
 		std::set<EPresenter> GetNextImage(uint64_t frameId) const;
 		
 		/**
-		* @brief Get VkSemaphoreSubmitInfo.
+		* @brief Get Wait VkSemaphoreSubmitInfo.
 		*
 		* @param[in] frameId .
 		* 
 		* @return Returns VkSemaphoreSubmitInfo.
 		*/
 		std::vector<VkSemaphoreSubmitInfo> GetWaitInfo(uint64_t frameId) const;
+		
+		/**
+		* @brief Get Singal VkSemaphoreSubmitInfo.
+		*
+		* @param[in] frameId .
+		* 
+		* @return Returns VkSemaphoreSubmitInfo.
+		*/
+		std::vector<VkSemaphoreSubmitInfo> GetSignalInfo(uint64_t frameId) const;
 		
 		/**
 		* @brief Present to surface.
@@ -141,7 +141,7 @@ namespace Neptune::Vulkan {
 		
 	private:
 		
-		std::array<UP<Item>, static_cast<uint8_t>(EPresenter::Count)> m_Presenters;    // @brief Presenters.
+		std::array<UP<Resource::SwapChain>, static_cast<uint8_t>(EPresenter::Count)> m_SwapChains;    // @brief SwapChains.
 		
 	};
 

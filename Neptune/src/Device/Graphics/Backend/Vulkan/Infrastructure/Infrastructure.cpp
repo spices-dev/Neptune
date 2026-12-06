@@ -49,8 +49,6 @@ namespace Neptune::Vulkan {
             case GraphicTimeLine:                    return "GraphicTimeLine";
             case ComputeTimeLine:                    return "ComputeTimeLine";
                                                      
-            case GraphicQueueSemaphore:              return "GraphicQueueSemaphore";
-                                                     
             case GraphicCommandPool:                 return "GraphicCommandPool";
             case GraphicCommandBuffer:               return "GraphicCommandBuffer";
                                                      
