@@ -24,11 +24,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_SWAPCHAIN_MAINTENANCE_1_EXTENSION_NAME);
     }
     
-    void SwapChainMaintenance1::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void SwapChainMaintenance1::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_SwapchainMaintenance1Features);
+        LinkToChain(tail, filter, m_SwapchainMaintenance1Features);
     }
     
     bool SwapChainMaintenance1::IsFeaturesSatisfied()

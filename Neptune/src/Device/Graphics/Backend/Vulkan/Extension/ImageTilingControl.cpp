@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_IMAGE_TILING_CONTROL_EXTENSION_NAME);
     }
     
-    void ImageTilingControl::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void ImageTilingControl::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_ImageTilingControlFeatures);
+        LinkToChain(tail, filter, m_ImageTilingControlFeatures);
     }
     
     bool ImageTilingControl::IsFeaturesSatisfied()

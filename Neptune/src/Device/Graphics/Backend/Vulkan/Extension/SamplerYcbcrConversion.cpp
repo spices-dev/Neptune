@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME);
     }
     
-    void SamplerYcbcrConversion::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void SamplerYcbcrConversion::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan11Features);
+        LinkToChain(tail, filter, m_Vulkan11Features);
     }
     
     bool SamplerYcbcrConversion::IsFeaturesSatisfied()

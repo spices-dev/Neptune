@@ -22,18 +22,18 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_NV_OPTICAL_FLOW_EXTENSION_NAME);
     }
     
-    void OpticalFlow::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void OpticalFlow::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_OpticalFlowFeatures);
+        LinkToChain(tail, filter, m_OpticalFlowFeatures);
     }
     
-    void OpticalFlow::BuildPropertyChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void OpticalFlow::BuildPropertyChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
         
-        LinkToChain(pNext, filter, m_OpticalFlowProperties);
+        LinkToChain(tail, filter, m_OpticalFlowProperties);
     }
     
     bool OpticalFlow::IsFeaturesSatisfied()

@@ -12,11 +12,11 @@
 
 namespace Neptune::Vulkan::Extension {
     
-    void BufferDeviceAddress::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void BufferDeviceAddress::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan12Features);
+        LinkToChain(tail, filter, m_Vulkan12Features);
     }
     
     bool BufferDeviceAddress::IsFeaturesSatisfied()

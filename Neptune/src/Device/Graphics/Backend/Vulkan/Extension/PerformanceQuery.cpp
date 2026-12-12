@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_PERFORMANCE_QUERY_EXTENSION_NAME);
     }
     
-    void PerformanceQuery::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void PerformanceQuery::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_PerformanceQueryFeatures);
+        LinkToChain(tail, filter, m_PerformanceQueryFeatures);
     }
     
     bool PerformanceQuery::IsFeaturesSatisfied()

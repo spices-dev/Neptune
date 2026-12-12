@@ -22,18 +22,18 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_SUBGROUP_SIZE_CONTROL_EXTENSION_NAME);
     }
     
-    void SubgroupSizeControl::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void SubgroupSizeControl::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan13Features);
+        LinkToChain(tail, filter, m_Vulkan13Features);
     }
     
-    void SubgroupSizeControl::BuildPropertyChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void SubgroupSizeControl::BuildPropertyChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
         
-        LinkToChain(pNext, filter, m_SubgroupSizeControlProperties);
+        LinkToChain(tail, filter, m_SubgroupSizeControlProperties);
     }
     
     bool SubgroupSizeControl::IsFeaturesSatisfied()

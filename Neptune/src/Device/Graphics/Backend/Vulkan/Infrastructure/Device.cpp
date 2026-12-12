@@ -97,7 +97,7 @@ namespace Neptune::Vulkan {
 		deviceFeatures.sType                                    = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 		deviceFeatures.pNext                                    = nullptr;
 
-    	GetContext().Get<IExtensions>()->BuildFeatureChainWithoutRepeat(&deviceFeatures.pNext);
+    	GetContext().Get<IExtensions>()->BuildFeatureChainWithoutRepeat(reinterpret_cast<VkBaseOutStructure*>(&deviceFeatures));
 
     	vkGetPhysicalDeviceFeatures2(physicalDevice->Handle(), &deviceFeatures);
 

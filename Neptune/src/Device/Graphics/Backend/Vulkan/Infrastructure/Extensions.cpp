@@ -137,7 +137,7 @@ namespace Neptune::Vulkan {
 		m_Context = extensions->GetContext();
 	}
 	
-	void Extensions::BuildFeatureChain(void** pNext)
+	void Extensions::BuildFeatureChain(VkBaseOutStructure* tail)
 	{
 		NEPTUNE_PROFILE_ZONE
 		
@@ -145,15 +145,15 @@ namespace Neptune::Vulkan {
 		
 		m_Context->View([&](const auto e, const auto& extension) {
 
-			auto last = pNext;
+			auto last = tail->pNext;
 			
-			extension->BuildFeatureChain(pNext, filter);
+			extension->BuildFeatureChain(tail, filter);
 
-			pNext = pNext ? pNext : last;
+			tail->pNext = tail->pNext ? tail->pNext : last;
 		});
 	}
 	
-	void Extensions::BuildFeatureChainWithoutRepeat(void** pNext)
+	void Extensions::BuildFeatureChainWithoutRepeat(VkBaseOutStructure* tail)
 	{
 		NEPTUNE_PROFILE_ZONE
 		
@@ -170,15 +170,15 @@ namespace Neptune::Vulkan {
 		
 		m_Context->View([&](const auto e, const auto& extension) {
 
-			auto last = pNext;
+			auto last = tail->pNext;
 			
-			extension->BuildFeatureChain(pNext, filter);
+			extension->BuildFeatureChain(tail, filter);
 
-			pNext = pNext ? pNext : last;
+			tail->pNext = tail->pNext ? tail->pNext : last;
 		});
 	}
 
-	void Extensions::BuildPropertyChain(void** pNext)
+	void Extensions::BuildPropertyChain(VkBaseOutStructure* tail)
 	{
 		NEPTUNE_PROFILE_ZONE
 		
@@ -186,15 +186,15 @@ namespace Neptune::Vulkan {
 		
 		m_Context->View([&](const auto e, const auto& extension) {
 
-			auto last = pNext;
+			auto last = tail->pNext;
 			
-			extension->BuildPropertyChain(pNext, filter);
+			extension->BuildPropertyChain(tail, filter);
 
-			pNext = pNext ? pNext : last;
+			tail->pNext = tail->pNext ? tail->pNext : last;
 		});
 	}
 	
-	void Extensions::BuildSurfaceCapabilityChain(void** pNext)
+	void Extensions::BuildSurfaceCapabilityChain(VkBaseOutStructure* surfaceTail, VkBaseOutStructure* capabilitiesTail)
 	{
 		NEPTUNE_PROFILE_ZONE
 		
@@ -202,11 +202,13 @@ namespace Neptune::Vulkan {
 		
 		m_Context->View([&](const auto e, const auto& extension) {
 
-			auto last = pNext;
+			auto surfaceLast = surfaceTail->pNext;
+			auto capabilitiesLast = capabilitiesTail->pNext;
 			
-			extension->BuildSurfaceCapabilitiesChain(pNext, filter);
+			extension->BuildSurfaceCapabilitiesChain(surfaceTail, capabilitiesTail, filter);
 
-			pNext = pNext ? pNext : last;
+			surfaceTail->pNext = surfaceTail->pNext ? surfaceTail->pNext : surfaceLast;
+			capabilitiesTail->pNext = capabilitiesTail->pNext ? capabilitiesTail->pNext : capabilitiesLast;
 		});
 	}
 	

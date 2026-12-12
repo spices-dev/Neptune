@@ -24,11 +24,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME);
     }
     
-    void Portability::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void Portability::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_PortabilitySubsetFeatures);
+        LinkToChain(tail, filter, m_PortabilitySubsetFeatures);
     }
     
     bool Portability::IsFeaturesSatisfied()

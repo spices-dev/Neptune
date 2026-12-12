@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_MAINTENANCE_5_EXTENSION_NAME);
     }
     
-    void Maintenance5::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void Maintenance5::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan14Features);
+        LinkToChain(tail, filter, m_Vulkan14Features);
     }
     
     bool Maintenance5::IsFeaturesSatisfied()

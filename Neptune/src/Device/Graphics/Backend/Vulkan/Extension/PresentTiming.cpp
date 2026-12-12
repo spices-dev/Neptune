@@ -24,12 +24,12 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_PRESENT_TIMING_EXTENSION_NAME);
     }
     
-    void PresentTiming::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void PresentTiming::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_PresentTimingFeatures);
-        LinkToChain(pNext, filter, m_PresentId2Features);
+        LinkToChain(tail, filter, m_PresentTimingFeatures);
+        LinkToChain(tail, filter, m_PresentId2Features);
     }
     
     bool PresentTiming::IsFeaturesSatisfied()
@@ -52,18 +52,18 @@ namespace Neptune::Vulkan::Extension {
         return true;
     }
     
-    void PresentTiming::BuildSurfaceCapabilitiesChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void PresentTiming::BuildSurfaceCapabilitiesChain(VkBaseOutStructure*& surfaceTail, VkBaseOutStructure*& capabilitiesTail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_PresentTimingSurfaceCapabilities);
+        LinkToChain(capabilitiesTail, filter, m_PresentTimingSurfaceCapabilities);
     }
     
     bool PresentTiming::IsSurfaceCapabilitiesSatisfied()
     {
         NEPTUNE_PROFILE_ZONE
         
-        NEPTUNE_LOG_CORE(I) << "PresentTimingSurfaceCapabilities [ presentTimingSupported ] : " << m_PresentTimingSurfaceCapabilities.presentTimingSupported;
+        NEPTUNE_LOG_CORE(I) << "PresentTimingSurface [ presentTimingSupported ] : " << m_PresentTimingSurfaceCapabilities.presentTimingSupported;
         
         if (!m_PresentTimingSurfaceCapabilities.presentTimingSupported)
         {

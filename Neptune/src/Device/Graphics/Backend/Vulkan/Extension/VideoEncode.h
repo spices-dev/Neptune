@@ -34,10 +34,10 @@ namespace Neptune::Vulkan::Extension {
         /**
         * @brief Build Device Feature Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] tail VkBaseOutStructure.
         * @param[in] filter Feature Filter.
         */
-        void BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) override;
+        void BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter) override;
         
         /**
         * @brief Combine Device Features.

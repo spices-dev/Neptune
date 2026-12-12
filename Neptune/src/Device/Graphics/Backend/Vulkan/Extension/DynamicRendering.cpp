@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_DYNAMIC_RENDERING_EXTENSION_NAME);
     }
 
-    void DynamicRendering::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DynamicRendering::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan13Features);
+        LinkToChain(tail, filter, m_Vulkan13Features);
     }
     
     bool DynamicRendering::IsFeaturesSatisfied()

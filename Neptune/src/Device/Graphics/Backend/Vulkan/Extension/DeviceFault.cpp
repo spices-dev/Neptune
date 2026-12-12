@@ -23,13 +23,13 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_DEVICE_FAULT_EXTENSION_NAME);
     }
     
-    void DeviceFault::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DeviceFault::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_FaultFeatureKHRs);
+        LinkToChain(tail, filter, m_FaultFeatureKHRs);
         
-        LinkToChain(pNext, filter, m_FaultFeatureEXTs);
+        LinkToChain(tail, filter, m_FaultFeatureEXTs);
     }
     
     bool DeviceFault::IsFeaturesSatisfied()

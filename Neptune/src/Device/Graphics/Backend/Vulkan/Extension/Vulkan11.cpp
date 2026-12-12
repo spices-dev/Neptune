@@ -12,11 +12,11 @@
 
 namespace Neptune::Vulkan::Extension {
     
-    void Vulkan11::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void Vulkan11::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan11Features);
+        LinkToChain(tail, filter, m_Vulkan11Features);
     }
     
     bool Vulkan11::IsFeaturesSatisfied()

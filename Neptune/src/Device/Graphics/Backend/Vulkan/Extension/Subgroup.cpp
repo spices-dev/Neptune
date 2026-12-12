@@ -20,11 +20,11 @@ namespace Neptune::Vulkan::Extension {
         if (IsCoreExtension<decltype(*this)>()) return;
     }
     
-    void Subgroup::BuildPropertyChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void Subgroup::BuildPropertyChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
         
-        LinkToChain(pNext, filter, m_SubgroupProperties);
+        LinkToChain(tail, filter, m_SubgroupProperties);
     }
     
     bool Subgroup::IsPropertiesSatisfied()

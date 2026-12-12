@@ -22,18 +22,18 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_DESCRIPTOR_BUFFER_EXTENSION_NAME);
     }
     
-    void DescriptorBuffer::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DescriptorBuffer::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_DescriptorBufferFeatures);
+        LinkToChain(tail, filter, m_DescriptorBufferFeatures);
     }
     
-    void DescriptorBuffer::BuildPropertyChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DescriptorBuffer::BuildPropertyChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
         
-        LinkToChain(pNext, filter, m_DescriptorBufferProperties);
+        LinkToChain(tail, filter, m_DescriptorBufferProperties);
     }
 
     bool DescriptorBuffer::IsFeaturesSatisfied()

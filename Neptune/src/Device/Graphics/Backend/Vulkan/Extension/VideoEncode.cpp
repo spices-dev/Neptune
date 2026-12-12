@@ -25,11 +25,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_VIDEO_ENCODE_H265_EXTENSION_NAME);
     }
     
-    void VideoEncode::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void VideoEncode::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_VideoMaintenance1Features);
+        LinkToChain(tail, filter, m_VideoMaintenance1Features);
     }
     
     bool VideoEncode::IsFeaturesSatisfied()

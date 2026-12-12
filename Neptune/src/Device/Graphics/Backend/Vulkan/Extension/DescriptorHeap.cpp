@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_DESCRIPTOR_HEAP_EXTENSION_NAME);
     }
     
-    void DescriptorHeap::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DescriptorHeap::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_DescriptorHeapFeatures);
+        LinkToChain(tail, filter, m_DescriptorHeapFeatures);
     }
     
     bool DescriptorHeap::IsFeaturesSatisfied()

@@ -23,11 +23,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_EXTENSION_NAME);
     }
 
-    void PageableDeviceLocalMemory::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void PageableDeviceLocalMemory::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_PageableDeviceLocalMemoryFeatures);
+        LinkToChain(tail, filter, m_PageableDeviceLocalMemoryFeatures);
     }
     
     bool PageableDeviceLocalMemory::IsFeaturesSatisfied()

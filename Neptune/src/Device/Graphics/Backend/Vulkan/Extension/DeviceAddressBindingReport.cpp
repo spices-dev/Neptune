@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_DEVICE_ADDRESS_BINDING_REPORT_EXTENSION_NAME);
     }
 
-    void DeviceAddressBindingReport::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void DeviceAddressBindingReport::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_DeviceAddressBindingReportFeatures);
+        LinkToChain(tail, filter, m_DeviceAddressBindingReportFeatures);
     }
     
     bool DeviceAddressBindingReport::IsFeaturesSatisfied()

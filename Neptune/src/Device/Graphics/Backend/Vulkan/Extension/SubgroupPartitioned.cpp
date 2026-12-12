@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME);
     }
     
-    void SubgroupPartitioned::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void SubgroupPartitioned::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_SubgroupPartitionedFeatures);
+        LinkToChain(tail, filter, m_SubgroupPartitionedFeatures);
     }
     
     bool SubgroupPartitioned::IsFeaturesSatisfied()

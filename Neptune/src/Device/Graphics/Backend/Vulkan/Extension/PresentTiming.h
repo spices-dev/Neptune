@@ -34,10 +34,10 @@ namespace Neptune::Vulkan::Extension {
         /**
         * @brief Build Device Feature Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] tail VkBaseOutStructure.
         * @param[in] filter Feature Filter.
         */
-        void BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) override;
+        void BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter) override;
 
         /**
         * @brief Combine Device Features.
@@ -49,10 +49,11 @@ namespace Neptune::Vulkan::Extension {
         /**
         * @brief Build Device Surface Capabilities Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] surfaceTail VkBaseOutStructure.
+        * @param[out] capabilitiesTail VkBaseOutStructure.
         * @param[in] filter SurfaceCapabilities Filter.
         */
-        void BuildSurfaceCapabilitiesChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) override;
+        void BuildSurfaceCapabilitiesChain(VkBaseOutStructure*& surfaceTail, VkBaseOutStructure*& capabilitiesTail, const std::function<bool(VkStructureType)>& filter) override;
 
         /**
         * @brief Is Device Surface Capabilities satisfied.

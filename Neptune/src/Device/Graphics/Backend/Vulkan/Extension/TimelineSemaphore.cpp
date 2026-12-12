@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME);
     }
     
-    void TimelineSemaphore::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void TimelineSemaphore::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan12Features);
+        LinkToChain(tail, filter, m_Vulkan12Features);
     }
     
     bool TimelineSemaphore::IsFeaturesSatisfied()

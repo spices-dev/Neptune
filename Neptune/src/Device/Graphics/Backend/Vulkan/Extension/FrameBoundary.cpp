@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_EXT_FRAME_BOUNDARY_EXTENSION_NAME);
     }
     
-    void FrameBoundary::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void FrameBoundary::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_FrameBoundaryFeatures);
+        LinkToChain(tail, filter, m_FrameBoundaryFeatures);
     }
     
     bool FrameBoundary::IsFeaturesSatisfied()

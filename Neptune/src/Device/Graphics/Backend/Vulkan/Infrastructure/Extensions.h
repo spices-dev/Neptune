@@ -75,30 +75,31 @@ namespace Neptune::Vulkan {
 		/**
 		* @brief Build Device Feature Chain.
 		* 
-		* @param[in] pNext pNext Chain.
+		* @param[in] tail VkBaseOutStructure Chain.
 		*/
-		void BuildFeatureChain(void** pNext);
+		void BuildFeatureChain(VkBaseOutStructure* tail);
 		
 		/**
 		* @brief Build Device Feature Chain(Contain Once).
 		*
-		* @param[in] pNext pNext Chain.
+		* @param[in] tail VkBaseOutStructure Chain.
 		*/
-		void BuildFeatureChainWithoutRepeat(void** pNext);
+		void BuildFeatureChainWithoutRepeat(VkBaseOutStructure* tail);
 
 		/**
 		* @brief Build Device Property Chain.
 		* 
-		* @param[in] pNext pNext Chain.
+		* @param[in] tail VkBaseOutStructure Chain.
 		*/
-		void BuildPropertyChain(void** pNext);
+		void BuildPropertyChain(VkBaseOutStructure* tail);
 		
 		/**
 		* @brief Build Device Surface Capability Chain.
 		* 
-		* @param[in] pNext pNext Chain.
+		* @param[in] surfaceTail VkBaseOutStructure.
+		* @param[in] capabilitiesTail VkBaseOutStructure.
 		*/
-		void BuildSurfaceCapabilityChain(void** pNext);
+		void BuildSurfaceCapabilityChain(VkBaseOutStructure* surfaceTail, VkBaseOutStructure* capabilitiesTail);
 		
 		/**
 		* @brief Build Device Queue Chain.

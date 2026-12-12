@@ -22,11 +22,11 @@ namespace Neptune::Vulkan::Extension {
         AddDeviceExtensions(VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME);
     }
     
-    void PushDescriptor::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void PushDescriptor::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan14Features);
+        LinkToChain(tail, filter, m_Vulkan14Features);
     }
     
     bool PushDescriptor::IsFeaturesSatisfied()

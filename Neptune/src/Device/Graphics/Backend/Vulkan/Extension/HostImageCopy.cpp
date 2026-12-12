@@ -16,11 +16,11 @@ namespace Neptune::Vulkan::Extension {
         : Extension(state)
     {}
     
-    void HostImageCopy::BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter)
+    void HostImageCopy::BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
 
-        LinkToChain(pNext, filter, m_Vulkan14Features);
+        LinkToChain(tail, filter, m_Vulkan14Features);
     }
     
     bool HostImageCopy::IsFeaturesSatisfied()

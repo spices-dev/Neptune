@@ -103,26 +103,27 @@ namespace Neptune::Vulkan::Extension {
         /**
         * @brief Build Device Feature Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] tail VkBaseOutStructure.
         * @param[in] filter Feature Filter.
         */
-        virtual void BuildFeatureChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) {}
+        virtual void BuildFeatureChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter) {}
         
         /**
         * @brief Build Device Property Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] tail VkBaseOutStructure.
         * @param[in] filter Feature Filter.
         */
-        virtual void BuildPropertyChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) {}
+        virtual void BuildPropertyChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter) {}
         
         /**
         * @brief Build Device Surface Capabilities Chain.
         * 
-        * @param[in,out] pNext pNext Chain.
+        * @param[out] surfaceTail VkBaseOutStructure.
+        * @param[out] capabilitiesTail VkBaseOutStructure.
         * @param[in] filter SurfaceCapabilities Filter.
         */
-        virtual void BuildSurfaceCapabilitiesChain(void**& pNext, const std::function<bool(VkStructureType)>& filter) {}
+        virtual void BuildSurfaceCapabilitiesChain(VkBaseOutStructure*& surfaceTail, VkBaseOutStructure*& capabilitiesTail, const std::function<bool(VkStructureType)>& filter) {}
         
         /**
         * @brief Is Device Features satisfied.
@@ -166,14 +167,14 @@ namespace Neptune::Vulkan::Extension {
         /**
         * @brief Link Structure To Chain.
         * 
-        * @param[in,out] pNext .
+        * @param[out] tail VkBaseOutStructure.
         * @param[in] filter .
         * @param[in] t Structure.
         */
         template<typename T>
         requires IsVkStructure<Decay<T>>
-        void LinkToChain(void**& pNext, const std::function<bool(VkStructureType)>& filter, T& t);
-        
+        void LinkToChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter, T& t);
+
         /**
         * @brief Is IsCoreExtension.
         * 
@@ -201,17 +202,19 @@ namespace Neptune::Vulkan::Extension {
 
     template <typename T>
     requires IsVkStructure<Decay<T>>
-    void Extension::LinkToChain(void**& pNext, const std::function<bool(VkStructureType)>& filter, T& t)
+    void Extension::LinkToChain(VkBaseOutStructure*& tail, const std::function<bool(VkStructureType)>& filter, T& t)
     {
         NEPTUNE_PROFILE_ZONE
 
-        if (!std::invoke(filter, t.sType)) return;
-            
-        *pNext = &t;
+        if (filter && !std::invoke(filter, t.sType)) return;
+        
+        auto* node = reinterpret_cast<VkBaseOutStructure*>(&t);
 
-        pNext  = &t.pNext;
+        tail->pNext = node;
 
-        *pNext = nullptr;
+        node->pNext = nullptr;
+
+        tail = node;
     }
 
     template <typename T>

@@ -238,7 +238,7 @@ namespace Neptune::Vulkan {
 		deviceProperties.sType             = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2;
 		deviceProperties.pNext             = nullptr;
 
-		extensions->BuildPropertyChain(&deviceProperties.pNext);
+		extensions->BuildPropertyChain(reinterpret_cast<VkBaseOutStructure*>(&deviceProperties));
 
 		Middleware::IGetPhysicalDeviceProperties::Create(extensions)->GetProperties(device, deviceProperties);
 
@@ -278,11 +278,11 @@ namespace Neptune::Vulkan {
 	{
 		NEPTUNE_PROFILE_ZONE
 
-		VkPhysicalDeviceFeatures2                             deviceFeatures {};
+		VkPhysicalDeviceFeatures2                             deviceFeatures{};
 		deviceFeatures.sType                                = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
 		deviceFeatures.pNext                                = nullptr;
 		
-		extensions->BuildFeatureChain(&deviceFeatures.pNext);
+		extensions->BuildFeatureChain(reinterpret_cast<VkBaseOutStructure*>(&deviceFeatures));
 
 		vkGetPhysicalDeviceFeatures2(device, &deviceFeatures);
 
@@ -333,7 +333,7 @@ namespace Neptune::Vulkan {
 			surfaceInfo.surface                                 = surface;
 			surfaceInfo.pNext                                   = nullptr;
 		
-			extensions->BuildSurfaceCapabilityChain(&capabilities.pNext);
+			extensions->BuildSurfaceCapabilityChain(reinterpret_cast<VkBaseOutStructure*>(&surfaceInfo), reinterpret_cast<VkBaseOutStructure*>(&capabilities));
 		
 			Middleware::IGetSurfaceCapabilities::Create(extensions)->GetCapabilities(device, surfaceInfo, capabilities);
 		}
