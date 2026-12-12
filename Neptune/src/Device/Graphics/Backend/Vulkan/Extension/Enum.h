@@ -76,6 +76,7 @@ namespace Neptune::Vulkan {
         CooperativeMatrixMaintenance1,              // @brief CooperativeMatrixMaintenance1.
         ImageTilingControl,                         // @brief ImageTilingControl.
         PerformanceQuery,                           // @brief PerformanceQuery.
+        DirectDriverLoading,                        // @brief DirectDriverLoading.
 
         Count
     };
@@ -149,6 +150,7 @@ namespace Neptune::Vulkan {
             case CooperativeMatrixMaintenance1:   return "CooperativeMatrixMaintenance1";
             case ImageTilingControl:              return "ImageTilingControl";
             case PerformanceQuery:                return "PerformanceQuery";
+            case DirectDriverLoading:             return "DirectDriverLoading";
             default:                              return "NonNamed";
         }
     }

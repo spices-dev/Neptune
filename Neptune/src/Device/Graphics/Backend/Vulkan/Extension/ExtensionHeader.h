@@ -69,5 +69,6 @@
 #include "CooperativeMatrixMaintenance1.h"
 #include "ImageTilingControl.h"
 #include "PerformanceQuery.h"
+#include "DirectDriverLoading.h"
 
 #endif

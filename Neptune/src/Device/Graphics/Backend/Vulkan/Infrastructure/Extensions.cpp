@@ -111,6 +111,7 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::ICooperativeMatrixMaintenance1>    (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IImageTilingControl>               (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IPerformanceQuery>                 (Extension::EExtensionState::Extent);
+		m_Context->Registry<Extension::IDirectDriverLoading>              (Extension::EExtensionState::Extent);
 	}
 	
 	SP<Extensions> Extensions::Copy() const
