@@ -241,6 +241,8 @@ namespace Neptune::Vulkan {
 
 		GetContext().Get<IGraphicQueue>()->Wait();
 
+    	const auto extent = Window::Instance().Extent();
+    	
 		GetContext().Get<IPresenter>()->Create(position, SwapChainImageCount, GetContext().Get<IPresenter>()->Handle(position));
 
 		RenderFrontend::RecreateSwapChain(position);
