@@ -6,12 +6,37 @@
 
 #include "Pchheader.h"
 
-#ifdef NP_GRAPHICS_VULKAN
+#if defined(NP_GRAPHICS_VULKAN) && defined(NP_PLATFORM_WINDOWS)
 
 #include "FullScreen.h"
+#include "FullScreen/GLFW/FullScreen.h"
+#include "FullScreen/SDL/FullScreen.h"
 
 namespace Neptune::Vulkan::Extension {
 
+    UP<FullScreen> FullScreen::Create(EExtensionState state, WindowImplement implement, void* window)
+    {
+        NEPTUNE_PROFILE_ZONE
+
+        switch (implement)
+        {
+            
+#ifdef NP_WINDOW_GLFW
+        case WindowImplement::GLFW: return CreateUP<GLFW::FullScreen>(state, window);
+#endif
+            
+#ifdef NP_WINDOW_SDL
+        case WindowImplement::SDL: return CreateUP<SDL::FullScreen>(state, window);
+#endif
+        
+        default:
+            {
+                NEPTUNE_LOG_CORE(E) << "FullScreen Create with WindowImplement that not supported.";
+                return nullptr;
+            }
+        }
+    }
+    
     FullScreen::FullScreen(EExtensionState state)
         : Extension(state)
     {
@@ -19,34 +44,26 @@ namespace Neptune::Vulkan::Extension {
 
         if (IsCoreExtension<decltype(*this)>()) return;
         
-        AddDeviceExtensions("VK_EXT_full_screen_exclusive");
+        AddDeviceExtensions(VK_EXT_FULL_SCREEN_EXCLUSIVE_EXTENSION_NAME);
     }
 
     void FullScreen::BuildSurfaceCapabilitiesChain(VkBaseOutStructure*& surfaceTail, VkBaseOutStructure*& capabilitiesTail, const std::function<bool(VkStructureType)>& filter)
     {
         NEPTUNE_PROFILE_ZONE
         
-#ifdef NP_PLATFORM_WINDOWS
-        
         if (!std::invoke(filter, m_FullScreenExclusiveCapabilities.sType)) return;
         
-        //m_SurfaceExclusiveWin32Info.hmonitor       = monitor;
         m_SurfaceExclusiveInfo.fullScreenExclusive = VK_FULL_SCREEN_EXCLUSIVE_APPLICATION_CONTROLLED_EXT;
         
         LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveWin32Info);
-        LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveWin32Info);
+        LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveInfo);
         
-        LinkToChain(capabilitiesTail, nullptr, m_SurfaceExclusiveInfo);
-        
-#endif
-        
+        LinkToChain(capabilitiesTail, nullptr, m_FullScreenExclusiveCapabilities);
     }
     
     bool FullScreen::IsSurfaceCapabilitiesSatisfied()
     {
         NEPTUNE_PROFILE_ZONE
-        
-#ifdef NP_PLATFORM_WINDOWS
         
         NEPTUNE_LOG_CORE(I) << "FullScreenExclusive [ fullScreenExclusiveSupported ] : " << m_FullScreenExclusiveCapabilities.fullScreenExclusiveSupported;
         NEPTUNE_LOG_CORE(I) << "FullScreenExclusiveInfo [ fullScreenExclusive ] : " << m_SurfaceExclusiveInfo.fullScreenExclusive;
@@ -62,13 +79,6 @@ namespace Neptune::Vulkan::Extension {
         }
         
         return true;
-        
-#else
-        
-        return false;
-        
-#endif
-
     }
     
 }

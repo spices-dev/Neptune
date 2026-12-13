@@ -1,4 +1,4 @@
-/**
+﻿/**
 * @file FullScreen.h.
 * @brief The FullScreen Class Definitions.
 * @author Spices.
@@ -6,10 +6,11 @@
 
 #pragma once
 
-#ifdef NP_GRAPHICS_VULKAN
+#if defined(NP_GRAPHICS_VULKAN) && defined(NP_PLATFORM_WINDOWS)
 
 #include "Core/Core.h"
 #include "Context.h"
+#include "Window/Enum.h"
 
 namespace Neptune::Vulkan::Extension {
 
@@ -17,6 +18,17 @@ namespace Neptune::Vulkan::Extension {
     
     class FullScreen : public Extension
     {
+    public:
+
+        /**
+        * @brief Factory of Create FullScreen with specific implement.
+        * 
+        * @param[in] state EExtensionState.
+        * @param[in] implement WindowImplement.
+        * @param[in] window Native Window.
+        */
+        static UP<FullScreen> Create(EExtensionState state, WindowImplement implement, void* window);
+        
     public:
 
         /**
@@ -47,15 +59,11 @@ namespace Neptune::Vulkan::Extension {
         */
         bool IsSurfaceCapabilitiesSatisfied() override;
         
-    private:
-        
-#ifdef NP_PLATFORM_WINDOWS
+    protected:
         
         VkSurfaceFullScreenExclusiveWin32InfoEXT    m_SurfaceExclusiveWin32Info { VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT };
         VkSurfaceFullScreenExclusiveInfoEXT         m_SurfaceExclusiveInfo { VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT };
         VkSurfaceCapabilitiesFullScreenExclusiveEXT m_FullScreenExclusiveCapabilities { VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT }; // @brief FullScreenExclusiveCapabilities;
-        
-#endif
         
     };
 }

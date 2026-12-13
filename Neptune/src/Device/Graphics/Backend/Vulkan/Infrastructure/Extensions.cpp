@@ -39,11 +39,18 @@ namespace Neptune::Vulkan {
 		
 		if (m_Window)
 		{
-			m_Context->Registry<Extension::ISwapChain>(Extension::EExtensionState::Core, m_Window->Extension());           // @brief Done.
+			m_Context->Registry<Extension::ISwapChain>                    (Extension::EExtensionState::Core, m_Window->Extension());           // @brief Done.
+			
+#ifdef NP_PLATFORM_WINDOWS
+			
+			m_Context->Registry<Extension::IFullScreen>                   (Extension::EExtensionState::Extent, m_Window->Implement(), m_Window->NativeWindow());
+			
+#endif
+			
 		}
 		else
 		{
-			m_Context->Registry<Extension::ISwapChain>(Extension::EExtensionState::Extent, std::vector{ VK_KHR_SURFACE_EXTENSION_NAME });
+			m_Context->Registry<Extension::ISwapChain>                    (Extension::EExtensionState::Extent, std::vector{ VK_KHR_SURFACE_EXTENSION_NAME });
 		}
 		
 #ifdef NEPTUNE_DEBUG
@@ -102,7 +109,6 @@ namespace Neptune::Vulkan {
 		m_Context->Registry<Extension::IPushDescriptor>                   (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IDisplay>                          (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IDisplayControl>                   (Extension::EExtensionState::Extent);
-		m_Context->Registry<Extension::IFullScreen>                       (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IHeadlessSurface>                  (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IToolingInfo>                      (Extension::EExtensionState::Extent);          // @brief Done.
 		m_Context->Registry<Extension::IFrameBoundary>                    (Extension::EExtensionState::Extent);          // @brief Done.
