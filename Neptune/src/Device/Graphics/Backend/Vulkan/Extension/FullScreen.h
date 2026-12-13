@@ -1,4 +1,4 @@
-﻿/**
+/**
 * @file FullScreen.h.
 * @brief The FullScreen Class Definitions.
 * @author Spices.
@@ -49,9 +49,14 @@ namespace Neptune::Vulkan::Extension {
         
     private:
         
+#ifdef NP_PLATFORM_WINDOWS
+        
         VkSurfaceFullScreenExclusiveWin32InfoEXT    m_SurfaceExclusiveWin32Info { VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT };
         VkSurfaceFullScreenExclusiveInfoEXT         m_SurfaceExclusiveInfo { VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT };
         VkSurfaceCapabilitiesFullScreenExclusiveEXT m_FullScreenExclusiveCapabilities { VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT }; // @brief FullScreenExclusiveCapabilities;
+        
+#endif
+        
     };
 }
 

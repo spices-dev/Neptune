@@ -26,20 +26,27 @@ namespace Neptune::Vulkan::Extension {
     {
         NEPTUNE_PROFILE_ZONE
         
+#ifdef NP_PLATFORM_WINDOWS
+        
         if (!std::invoke(filter, m_FullScreenExclusiveCapabilities.sType)) return;
-
+        
         //m_SurfaceExclusiveWin32Info.hmonitor       = monitor;
         m_SurfaceExclusiveInfo.fullScreenExclusive = VK_FULL_SCREEN_EXCLUSIVE_APPLICATION_CONTROLLED_EXT;
         
-        LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveInfo);
+        LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveWin32Info);
         LinkToChain(surfaceTail, nullptr, m_SurfaceExclusiveWin32Info);
         
-        LinkToChain(capabilitiesTail, nullptr, m_FullScreenExclusiveCapabilities);
+        LinkToChain(capabilitiesTail, nullptr, m_SurfaceExclusiveInfo);
+        
+#endif
+        
     }
     
     bool FullScreen::IsSurfaceCapabilitiesSatisfied()
     {
         NEPTUNE_PROFILE_ZONE
+        
+#ifdef NP_PLATFORM_WINDOWS
         
         NEPTUNE_LOG_CORE(I) << "FullScreenExclusive [ fullScreenExclusiveSupported ] : " << m_FullScreenExclusiveCapabilities.fullScreenExclusiveSupported;
         NEPTUNE_LOG_CORE(I) << "FullScreenExclusiveInfo [ fullScreenExclusive ] : " << m_SurfaceExclusiveInfo.fullScreenExclusive;
@@ -53,8 +60,15 @@ namespace Neptune::Vulkan::Extension {
         {
             return false;
         }
-
+        
         return true;
+        
+#else
+        
+        return false;
+        
+#endif
+
     }
     
 }
