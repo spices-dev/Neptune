@@ -257,7 +257,7 @@ namespace Neptune::Vulkan {
 		using namespace Graphic;
 		
 		auto swapChainImage  = GetContext().Get<IPresenter>()->GetImage(EPresenter::P0);
-		auto swapChainExtent = GetContext().Get<IPhysicalDevice>()->QuerySwapChainProperty().surfaceSize;
+		auto swapChainExtent = GetContext().Get<IPhysicalDevice>()->GetSwapChainProperty().surfaceSize;
 		
 		{
             ImageBarrierDesc                             barrier{};
