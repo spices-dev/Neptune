@@ -106,6 +106,16 @@ namespace Neptune::Graphic {
     };
     
     /**
+    * @brief Enum of Extension.
+    */
+    enum class EExtension : uint8_t
+    {
+        HDR,                             // @brief HDR.
+        
+        Count,
+    };
+    
+    /**
     * @brief Enum of Capability.
     */
     enum class ECapability  : uint8_t
@@ -131,6 +141,7 @@ namespace Neptune::Graphic {
         TransferRead,                     // @brief TransferRead.
         TransferWrite,                    // @brief TransferWrite.
         IndirectCommandRead,              // @brief IndirectCommandRead.
+        ColorAttachmentWrite,             // @brief ColorAttachmentWrite.
         
         Count
     };
@@ -144,8 +155,10 @@ namespace Neptune::Graphic {
         FragmentShader,                    // @brief FragmentShader.
         ComputeShader,                     // @brief ComputeShader.
         TopPipeline,                       // @brief TopPipeline.
+        BottomPipeline,                    // @brief BottomPipeline.
         Transfer,                          // @brief Transfer.
         DrawIndirect,                      // @brief DrawIndirect.
+        ColorAttachmentOutput,             // @brief ColorAttachmentOutput.
         Graphic,                           // @brief Graphic.
         
         Count
@@ -191,6 +204,7 @@ namespace Neptune::Graphic {
         ShaderRead,                  // @brief ShaderRead.
         TransferSrc,                 // @brief TransferSrc.
         TransferDst,                 // @brief TransferDst.
+        Present,                     // @brief Present.
         
         Count
     };

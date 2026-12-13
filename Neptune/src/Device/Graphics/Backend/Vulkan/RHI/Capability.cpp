@@ -15,6 +15,7 @@
 #include "Device/Graphics/Backend/Vulkan/Extension/VideoDecode.h"
 #include "Device/Graphics/Backend/Vulkan/Extension/MeshShader.h"
 #include "Device/Graphics/Backend/Vulkan/Extension/RayTracing.h"
+#include "Device/Graphics/Backend/Vulkan/Extension/HDR.h"
 
 namespace Neptune::Vulkan {
     
@@ -99,6 +100,19 @@ namespace Neptune::Vulkan {
             case MeshShader:                      return false;
             case ResultStatus:                    return true;
             case VideoEncodeFeedback:             return false;
+            default:                              return false;
+        }
+    }
+
+    bool Capability::IsSupport(Graphic::EExtension extension)
+    {
+        NEPTUNE_PROFILE_ZONE
+        
+        using enum Graphic::EExtension;
+        
+        switch (extension)
+        {
+            case HDR:                             return  GetContext().Get<IExtensions>()->GetContext()->Has<Extension::IHDR>();
             default:                              return false;
         }
     }

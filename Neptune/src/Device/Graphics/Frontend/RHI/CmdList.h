@@ -235,6 +235,13 @@ namespace Neptune::RHI {
 		*/
 		virtual void CmdSetViewport(const glm::uvec2& viewPortSize) const = 0;
 
+		/**
+		* @brief Interface of Blit Image To SwapChain.
+		* 
+		* @param[in] renderTarget RenderTarget.
+		*/
+		virtual void CmdBlitImageToSwapChain(const SP<RenderTarget>& renderTarget) const = 0;
+		
 		/***********************************************************************************/
 	};
 
@@ -429,6 +436,13 @@ namespace Neptune::RHI {
 		* @param[in] viewPortSize .
 		*/
 		void CmdSetViewport(const glm::uvec2& viewPortSize);
+		
+		/**
+		* @brief Interface of Blit Image To SwapChain.
+		* 
+		* @param[in] renderTarget RenderTarget.
+		*/
+		void CmdBlitImageToSwapChain(const SP<RenderTarget>& renderTarget);
 		
 		/**
 		* @brief Interface of Execute Native Function.

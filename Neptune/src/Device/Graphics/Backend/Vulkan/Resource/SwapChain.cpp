@@ -51,8 +51,7 @@ namespace Neptune::Vulkan::Resource {
 			createInfo.imageColorSpace             = property.format.colorSpace;
 			createInfo.imageExtent                 = property.surfaceSize;
 			createInfo.imageArrayLayers            = 1;
-			createInfo.imageUsage                  = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | 
-													 VK_IMAGE_USAGE_TRANSFER_DST_BIT;     // @brief StreamLine Required
+			createInfo.imageUsage                  = VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
 
 			uint32_t queueFamilyIndices[2] = 
 			{ 

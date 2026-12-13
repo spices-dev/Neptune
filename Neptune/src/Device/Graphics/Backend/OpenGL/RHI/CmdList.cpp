@@ -139,6 +139,11 @@ namespace Neptune::OpenGL {
 		glScissor(0, 0, static_cast<GLsizei>(viewPortSize.x), static_cast<GLsizei>(viewPortSize.y));
 	}
 
+	void CmdList::CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const
+	{
+		NEPTUNE_PROFILE_ZONE
+	}
+
 	void CmdList::SetRenderPass(const SP<RHI::RenderPass>& renderPass)
 	{
 		NEPTUNE_PROFILE_ZONE

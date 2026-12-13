@@ -132,6 +132,11 @@ namespace Neptune::Metal {
 		NEPTUNE_PROFILE_ZONE
 		
 	}
+	
+	void CmdList::CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const
+	{
+		NEPTUNE_PROFILE_ZONE
+	}
 
 	void CmdList::SetRenderPass(const SP<RHI::RenderPass>& renderPass)
 	{

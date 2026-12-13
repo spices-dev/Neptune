@@ -108,8 +108,10 @@ namespace Neptune {
 
         /**
         * @brief Construct Slate Pass.
+        * 
+        * @param[in] rtSize Passes RT Size.
         */
-        void ConstructSlatePass();
+        void ConstructSlatePass(const glm::vec2& rtSize = { 100.0f, 100.0f });
 
         /**
         * @brief Get RenderDelegate.

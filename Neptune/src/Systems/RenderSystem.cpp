@@ -93,7 +93,7 @@ namespace Neptune {
     {
         NEPTUNE_PROFILE_ZONE
 
-        m_RenderFrontend->ConstructSlatePass();
+        m_RenderFrontend->ConstructSlatePass({ e.GetWidth(), e.GetHeight() });
 
         return false;
     }

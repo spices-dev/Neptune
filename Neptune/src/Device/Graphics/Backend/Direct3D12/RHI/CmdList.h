@@ -212,6 +212,13 @@ namespace Neptune::Direct3D12 {
 		*/
 		void CmdSetViewport(const glm::uvec2& viewPortSize) const override;
 		
+		/**
+		* @brief Interface of Blit Image To SwapChain.
+		* 
+		* @param[in] renderTarget RenderTarget.
+		*/
+		void CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const override;
+		
 	protected:
 
 		SP<Resource::CommandList>        m_CommandList    = nullptr;                               // @brief GraphicsCommandList reference.

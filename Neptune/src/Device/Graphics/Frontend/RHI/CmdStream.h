@@ -46,6 +46,8 @@ namespace Neptune::RHI {
 		
 		SetViewport,                        // @brief SetViewport
 		
+		BlitImageToSwapChain,               // @brief BlitImageToSwapChain
+		
 		ExecuteNative,                      // @brief ExecuteNative
 		
 		Count

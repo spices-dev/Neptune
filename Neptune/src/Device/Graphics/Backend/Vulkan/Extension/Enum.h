@@ -77,6 +77,7 @@ namespace Neptune::Vulkan {
         ImageTilingControl,                         // @brief ImageTilingControl.
         PerformanceQuery,                           // @brief PerformanceQuery.
         DirectDriverLoading,                        // @brief DirectDriverLoading.
+        SharedPresentableImage,                     // @brief SharedPresentableImage.
 
         Count
     };
@@ -151,6 +152,7 @@ namespace Neptune::Vulkan {
             case ImageTilingControl:              return "ImageTilingControl";
             case PerformanceQuery:                return "PerformanceQuery";
             case DirectDriverLoading:             return "DirectDriverLoading";
+            case SharedPresentableImage:          return "SharedPresentableImage";
             default:                              return "NonNamed";
         }
     }

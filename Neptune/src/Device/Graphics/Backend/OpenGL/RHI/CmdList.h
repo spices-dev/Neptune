@@ -206,6 +206,13 @@ namespace Neptune::OpenGL {
 		*/
 		void CmdSetViewport(const glm::uvec2& viewPortSize) const override;
 
+		/**
+		* @brief Interface of Blit Image To SwapChain.
+		* 
+		* @param[in] renderTarget RenderTarget.
+		*/
+		void CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const override;
+		
 	protected:
 
 		uint32_t                      m_FrameIndex     = 0;                                     // @brief Frame index.

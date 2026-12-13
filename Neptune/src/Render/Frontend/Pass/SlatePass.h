@@ -8,12 +8,13 @@
 #include "Core/Core.h"
 #include "Render/Frontend/RenderDelegate.h"
 #include "Pass.h"
+#include <glm/vec2.hpp>
 
 namespace Neptune::RHI {
 
 	class RenderPass;
 	class Pipeline;
-	class Descriptor;
+	class DescriptorList;
 }
 
 namespace Neptune::Render {
@@ -62,9 +63,17 @@ namespace Neptune::Render {
 		*/
 		void SetDelegateDrawSlate(const DelegateDrawSlate& delegate) { m_OnDelegateDrawSlate = delegate; }
 		
+		/**
+		* @brief Set this Pass FrameBuffer Attachment Size.
+		*
+		* @param[in] rtSize FrameBuffer Attachment Size.
+		*/
+		void SetRTSize(const glm::vec2& rtSize) { m_RTSize = rtSize; }
+		
 	private:
 
-		SP<RHI::RenderPass> m_RenderPass;          // @brief RenderPass
-		DelegateDrawSlate m_OnDelegateDrawSlate;   // @brief DelegateDrawSlate
+		SP<RHI::RenderPass>      m_RenderPass;                     // @brief Slate RenderPass
+		glm::vec2                m_RTSize{ 100.0f, 100.0f };   // @brief FrameBuffer Attachment Size
+		DelegateDrawSlate        m_OnDelegateDrawSlate;            // @brief DelegateDrawSlate
 	};
 }

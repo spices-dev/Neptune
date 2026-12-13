@@ -387,11 +387,11 @@ namespace Neptune::Vulkan::Unit {
 		std::invoke(fn, m_Handle, session, &info);
 	}
 
-	void CommandBuffer::CopyImage(VkImage src, VkImage dst, const VkImageCopy& region) const
+	void CommandBuffer::CopyImage(VkImage src, VkImageLayout srcLayout, VkImage dst, VkImageLayout dstLayout, const VkImageCopy& region) const
 	{
 		NEPTUNE_PROFILE_ZONE
 
-		vkCmdCopyImage(m_Handle, src, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, dst, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &region);
+		vkCmdCopyImage(m_Handle, src, srcLayout, dst, dstLayout, 1, &region);
 	}
 	
 	void CommandBuffer::CopyBuffer(VkBuffer src, VkBuffer dst, const VkBufferCopy& region) const
@@ -434,6 +434,13 @@ namespace Neptune::Vulkan::Unit {
 		NEPTUNE_PROFILE_ZONE
 
 		vkCmdResetQueryPool(m_Handle, pool, 0, count);
+	}
+
+	void CommandBuffer::BlitImage(VkImage src, VkImageLayout srcLayout, VkImage dst, VkImageLayout dstLayout, const VkImageBlit& region, VkFilter filter) const
+	{
+		NEPTUNE_PROFILE_ZONE
+		
+		vkCmdBlitImage(m_Handle, src, srcLayout, dst, dstLayout, 1, &region, filter);
 	}
 }
 

@@ -69,6 +69,15 @@ namespace Neptune::Direct3D12 {
         * @return Returns true if succeeded.
         */
         bool IsSupport(Graphic::EQuery capability) override;
+        
+        /**
+        * @brief Is Extension Support.
+        * 
+        * @param[in] extension Graphic::EExtension.
+        * 
+        * @return Returns true if succeeded.
+        */
+        bool IsSupport(Graphic::EExtension extension) override;
     };
 }
 

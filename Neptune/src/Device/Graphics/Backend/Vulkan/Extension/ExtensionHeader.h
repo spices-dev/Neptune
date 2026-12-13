@@ -70,5 +70,6 @@
 #include "ImageTilingControl.h"
 #include "PerformanceQuery.h"
 #include "DirectDriverLoading.h"
+#include "SharedPresentableImage.h"
 
 #endif

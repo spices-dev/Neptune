@@ -239,7 +239,7 @@ namespace Neptune::Vulkan {
 	{
 		NEPTUNE_PROFILE_ZONE
 
-		GetContext().Get<IGraphicQueue>()->Wait();
+		GetContext().Get<IDevice>()->Wait();
 
     	const auto extent = Window::Instance().Extent();
     	

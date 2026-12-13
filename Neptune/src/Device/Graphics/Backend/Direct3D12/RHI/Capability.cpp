@@ -96,6 +96,19 @@ namespace Neptune::Direct3D12 {
             default:                              return false;
         }
     }
+    
+    bool Capability::IsSupport(Graphic::EExtension extension)
+    {
+        NEPTUNE_PROFILE_ZONE
+        
+        using enum Graphic::EExtension;
+        
+        switch (extension)
+        {
+            case HDR:                             return false;
+            default:                              return false;
+        }
+    }
 }
 
 #endif

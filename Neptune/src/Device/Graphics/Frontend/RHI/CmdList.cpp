@@ -130,6 +130,11 @@ namespace Neptune::RHI {
 					CmdSetViewport(glm::uvec2(cmd.m_Viewport.width, cmd.m_Viewport.height));
 					break;
 				}
+				case ECmd::BlitImageToSwapChain:
+				{
+					CmdBlitImageToSwapChain(stream.Ref<RenderTarget>(cmd.m_Ref.ref));
+					break;
+				}
 				case ECmd::ExecuteNative:
 				{
 					std::invoke(stream.Native(cmd.m_Native.native), GetCommandList());
@@ -270,6 +275,11 @@ namespace Neptune::RHI {
 	void CmdList::CmdSetViewport(const glm::uvec2& viewPortSize)
 	{
 		m_Stream.Push(ECmd::SetViewport).m_Viewport = { viewPortSize.x, viewPortSize.y };
+	}
+
+	void CmdList::CmdBlitImageToSwapChain(const SP<RenderTarget>& renderTarget)
+	{
+		m_Stream.Push(ECmd::BlitImageToSwapChain).m_Ref = { m_Stream.Keep(renderTarget) };
 	}
 
 	void CmdList::CmdExecuteNative(std::function<void(void*)> fn)

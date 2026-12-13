@@ -152,6 +152,11 @@ namespace Neptune::WebGPU {
 		m_RenderPass->IHandle<Unit::RenderPassEncoder>()->SetScissor(0, 0, viewPortSize.x, viewPortSize.y);
 	}
 
+	void CmdList::CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const
+	{
+		NEPTUNE_PROFILE_ZONE
+	}
+	
 	void CmdList::SetRenderPass(const SP<RHI::RenderPass>& renderPass)
 	{
 		NEPTUNE_PROFILE_ZONE

@@ -503,10 +503,12 @@ namespace Neptune::Vulkan::Unit {
 		* @brief Copy Image.
 		*
 		* @param[in] src VkImage.
+		* @param[in] srcLayout VkImageLayout.
 		* @param[in] dst VkImage.
+		* @param[in] dstLayout VkImageLayout.
 		* @param[in] region VkImageCopy.
 		*/
-		void CopyImage(VkImage src, VkImage dst, const VkImageCopy& region) const;
+		void CopyImage(VkImage src, VkImageLayout srcLayout, VkImage dst, VkImageLayout dstLayout, const VkImageCopy& region) const;
 
 		/**
 		* @brief Copy Buffer.
@@ -560,6 +562,18 @@ namespace Neptune::Vulkan::Unit {
 		*/
 		void ResetQueryPool(VkQueryPool pool, uint32_t count) const;
 
+		/**
+		* @brief Blit Image.
+		* 
+		* @param[in] src VkImage.
+		* @param[in] srcLayout VkImageLayout.
+		* @param[in] dst VkImage.
+		* @param[in] dstLayout VkImageLayout.
+		* @param[in] region VkImageBlit.
+		* @param[in] filter VkFilter.
+		*/
+		void BlitImage(VkImage src, VkImageLayout srcLayout, VkImage dst, VkImageLayout dstLayout, const VkImageBlit& region, VkFilter filter) const;
+		
 	private:
 
 		VkDevice m_Device           = VK_NULL_HANDLE;     // @brief VkDevice.

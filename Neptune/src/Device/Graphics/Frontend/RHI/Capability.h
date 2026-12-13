@@ -66,6 +66,15 @@ namespace Neptune::RHI {
 		* @return Returns true if succeeded.
 		*/
 		virtual bool IsSupport(Graphic::EQuery capability) = 0;
+		
+		/**
+		* @brief Is Extension Support.
+		* 
+		* @param[in] extension Graphic::EExtension.
+		* 
+		* @return Returns true if succeeded.
+		*/
+		virtual bool IsSupport(Graphic::EExtension extension) = 0;
 	};
 
 	/**
@@ -120,5 +129,14 @@ namespace Neptune::RHI {
 		* @return Returns true if succeeded.
 		*/
 		bool IsSupport(Graphic::EQuery capability) const { return m_Impl->IsSupport(capability); }
+		
+		/**
+		* @brief Is Extension Support.
+		* 
+		* @param[in] extension Graphic::EExtension.
+		* 
+		* @return Returns true if succeeded.
+		*/
+		bool IsSupport(Graphic::EExtension extension) const { return m_Impl->IsSupport(extension); }
 	};
 }

@@ -119,6 +119,11 @@ namespace Neptune::Direct3D12 {
 		NEPTUNE_PROFILE_ZONE
 	}
 
+	void CmdList::CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const
+	{
+		NEPTUNE_PROFILE_ZONE
+	}
+
 	void CmdList::SetRenderPass(const SP<RHI::RenderPass>& renderPass)
 	{
 		NEPTUNE_PROFILE_ZONE

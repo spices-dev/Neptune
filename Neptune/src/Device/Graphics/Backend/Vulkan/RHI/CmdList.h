@@ -218,6 +218,13 @@ namespace Neptune::Vulkan {
 		*/
 		void CmdSetViewport(const glm::uvec2& viewPortSize) const override;
 
+		/**
+		* @brief Interface of Blit Image To SwapChain.
+		* 
+		* @param[in] renderTarget RenderTarget.
+		*/
+		void CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const override;
+		
 	public:
 
 		/**

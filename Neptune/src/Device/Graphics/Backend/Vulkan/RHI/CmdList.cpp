@@ -24,6 +24,8 @@
 #include "Device/Graphics/Backend/Vulkan/Converter.h"
 #include "Device/Graphics/Frontend/RHI/Buffer.h"
 #include "Device/Graphics/Backend/Vulkan/Infrastructure/Middlewares.h"
+#include "Device/Graphics/Backend/Vulkan/Infrastructure/PhysicalDevice.h"
+#include "Device/Graphics/Backend/Vulkan/Infrastructure/Presenter.h"
 #include "Device/Graphics/Backend/Vulkan/Middleware/IImageLayout.h"
 #include "Device/Graphics/Backend/Vulkan/Middleware/IIndirect.h"
 #include "Device/Graphics/Backend/Vulkan/Middleware/ISynchronization.h"
@@ -248,6 +250,85 @@ namespace Neptune::Vulkan {
 		m_CommandBuffer->SetScissor(scissor);
 	}
 
+	void CmdList::CmdBlitImageToSwapChain(const SP<RHI::RenderTarget>& renderTarget) const
+	{
+		NEPTUNE_PROFILE_ZONE
+		
+		using namespace Graphic;
+		
+		auto swapChainImage  = GetContext().Get<IPresenter>()->GetImage(EPresenter::P0);
+		auto swapChainExtent = GetContext().Get<IPhysicalDevice>()->QuerySwapChainProperty().surfaceSize;
+		
+		{
+            ImageBarrierDesc                             barrier{};
+            barrier.memoryDesc.srcAccess            = EPipelineAccess::ColorAttachmentWrite;
+            barrier.memoryDesc.dstAccess            = EPipelineAccess::TransferRead;
+            barrier.memoryDesc.srcStage             = EPipelineStage::ColorAttachmentOutput;
+            barrier.memoryDesc.dstStage             = EPipelineStage::Transfer;
+            barrier.renderTarget                       = renderTarget;
+            barrier.srcLayout                          = EImageLayout::Attachment;
+            barrier.dstLayout                          = EImageLayout::TransferSrc;
+            
+            CmdInsertBarrier(barrier);
+        }
+        
+        {
+            ImageBarrierDesc                             barrier{};
+            barrier.memoryDesc.srcAccess            = EPipelineAccess::None;
+            barrier.memoryDesc.dstAccess            = EPipelineAccess::TransferWrite;
+            barrier.memoryDesc.srcStage             = EPipelineStage::TopPipeline;
+            barrier.memoryDesc.dstStage             = EPipelineStage::Transfer;
+            barrier.srcLayout                          = EImageLayout::Undefined;
+            barrier.dstLayout                          = EImageLayout::TransferDst;
+        
+            CmdInsertBarrier(swapChainImage, barrier);
+        }
+        
+		{
+			VkImageBlit                                  region{};
+			region.srcSubresource.aspectMask           = VK_IMAGE_ASPECT_COLOR_BIT;
+			region.srcSubresource.baseArrayLayer       = 0;
+			region.srcSubresource.layerCount           = 1;
+			region.srcSubresource.mipLevel             = 0;
+			region.srcOffsets[0]                          = {0, 0, 0};
+			region.srcOffsets[1]                          = { static_cast<int32_t>(renderTarget->GetWidth()), static_cast<int32_t>(renderTarget->GetHeight()), 1 };
+			
+			region.dstSubresource.aspectMask           = VK_IMAGE_ASPECT_COLOR_BIT;
+			region.dstSubresource.baseArrayLayer       = 0;
+			region.dstSubresource.layerCount           = 1;
+			region.dstSubresource.mipLevel             = 0;
+			region.dstOffsets[0]                          = {0, 0, 0};
+			region.dstOffsets[1]                          = { static_cast<int32_t>(swapChainExtent.width), static_cast<int32_t>(swapChainExtent.height), 1 };
+			
+			m_CommandBuffer->BlitImage(renderTarget->GetRHIImpl<RenderTarget>()->Handle(), m_ImageLayout->From(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL), swapChainImage, m_ImageLayout->From(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL), region, VK_FILTER_LINEAR);
+		}
+		
+        {
+            ImageBarrierDesc                             barrier{};
+            barrier.memoryDesc.srcAccess            = EPipelineAccess::None;
+            barrier.memoryDesc.dstAccess            = EPipelineAccess::ColorAttachmentWrite;
+            barrier.memoryDesc.srcStage             = EPipelineStage::Transfer;
+            barrier.memoryDesc.dstStage             = EPipelineStage::ColorAttachmentOutput;
+            barrier.renderTarget                       = renderTarget;
+            barrier.srcLayout                          = EImageLayout::TransferSrc;
+            barrier.dstLayout                          = EImageLayout::Attachment;
+            
+            CmdInsertBarrier(barrier);
+        }
+        
+        {
+            ImageBarrierDesc                             barrier{};
+            barrier.memoryDesc.srcAccess            = EPipelineAccess::TransferWrite;
+            barrier.memoryDesc.dstAccess            = EPipelineAccess::None;
+            barrier.memoryDesc.srcStage             = EPipelineStage::Transfer;
+            barrier.memoryDesc.dstStage             = EPipelineStage::BottomPipeline;
+            barrier.srcLayout                          = EImageLayout::TransferDst;
+            barrier.dstLayout                          = EImageLayout::Present;
+        
+            CmdInsertBarrier(swapChainImage, barrier);
+        }
+	}
+	
 	void CmdList::SetRenderPass(const SP<RHI::RenderPass>& renderPass)
 	{
 		NEPTUNE_PROFILE_ZONE
@@ -266,7 +347,7 @@ namespace Neptune::Vulkan {
 	{
 		NEPTUNE_PROFILE_ZONE
 
-		m_CommandBuffer->CopyImage(src, dst, region);
+		m_CommandBuffer->CopyImage(src, m_ImageLayout->From(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL), dst, m_ImageLayout->From(VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL), region);
 	}
 	
 	void CmdList::CmdCopyBuffer(VkBuffer src, VkBuffer dst, const VkBufferCopy& region) const

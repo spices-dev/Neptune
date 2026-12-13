@@ -199,6 +199,7 @@ namespace Neptune::Vulkan {
 			case Graphic::EImageLayout::ShaderRead:          return VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
 			case Graphic::EImageLayout::TransferSrc:         return VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
 			case Graphic::EImageLayout::TransferDst:         return VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+			case Graphic::EImageLayout::Present:             return VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
 			default:
 			{
 				NEPTUNE_LOG_CORE(E) << "Unsupported EImageLayout To VkImageLayout.";
@@ -243,6 +244,7 @@ namespace Neptune::Vulkan {
 		if (set.Test(TransferRead))            flag |= VK_ACCESS_2_TRANSFER_READ_BIT;
 		if (set.Test(TransferWrite))           flag |= VK_ACCESS_2_TRANSFER_WRITE_BIT;
 		if (set.Test(IndirectCommandRead))     flag |= VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT;
+		if (set.Test(ColorAttachmentWrite))    flag |= VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT;
 		
 		return flag;
 	}
@@ -261,8 +263,10 @@ namespace Neptune::Vulkan {
 		if (set.Test(FragmentShader))         flag |= VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
 		if (set.Test(ComputeShader))          flag |= VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT;
 		if (set.Test(TopPipeline))            flag |= VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT;
+		if (set.Test(BottomPipeline))         flag |= VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT;
 		if (set.Test(Transfer))               flag |= VK_PIPELINE_STAGE_2_TRANSFER_BIT;
 		if (set.Test(DrawIndirect))           flag |= VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT;
+		if (set.Test(ColorAttachmentOutput))  flag |= VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT;
 		if (set.Test(Graphic))                flag |= VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT;
 		
 		return flag;
@@ -277,6 +281,9 @@ namespace Neptune::Vulkan {
 		if (f & VK_ACCESS_2_NONE)                           flag |= VK_ACCESS_NONE;
 		if (f & VK_ACCESS_2_SHADER_READ_BIT)                flag |= VK_ACCESS_SHADER_READ_BIT;
 		if (f & VK_ACCESS_2_SHADER_WRITE_BIT)               flag |= VK_ACCESS_SHADER_WRITE_BIT;
+		if (f & VK_ACCESS_2_TRANSFER_READ_BIT)              flag |= VK_ACCESS_TRANSFER_READ_BIT;
+		if (f & VK_ACCESS_2_TRANSFER_WRITE_BIT)             flag |= VK_ACCESS_TRANSFER_WRITE_BIT;
+		if (f & VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT)      flag |= VK_ACCESS_INDIRECT_COMMAND_READ_BIT;
 		if (f & VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT)     flag |= VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
 		
 		return flag;
@@ -288,12 +295,14 @@ namespace Neptune::Vulkan {
 
 		VkPipelineStageFlags flag = 0;
 		
-		if (f & VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT)                 flag |= VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
 		if (f & VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT)               flag |= VK_PIPELINE_STAGE_VERTEX_SHADER_BIT;
 		if (f & VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT)             flag |= VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT;
 		if (f & VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT)              flag |= VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT;
-		if (f & VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT)     flag |= VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
+		if (f & VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT)                 flag |= VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT;
 		if (f & VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT)              flag |= VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT;
+		if (f & VK_PIPELINE_STAGE_2_TRANSFER_BIT)                    flag |= VK_PIPELINE_STAGE_TRANSFER_BIT;
+		if (f & VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT)               flag |= VK_PIPELINE_STAGE_DRAW_INDIRECT_BIT;
+		if (f & VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT)     flag |= VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT;
 		if (f & VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT)                flag |= VK_PIPELINE_STAGE_ALL_COMMANDS_BIT;
 		
 		return flag;

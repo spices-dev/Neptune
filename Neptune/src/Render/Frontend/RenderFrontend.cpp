@@ -188,22 +188,24 @@ namespace Neptune {
         }
 
         {
+            auto extent = Window::Instance().Extent();
+            
             auto pass = CreateSP<Render::SlatePass>();
-
+            pass->SetRTSize(extent);
             pass->SetDelegateDrawSlate(m_RenderDelegate.onDrawSlate);
             
             AddPass(pass);
         }
     }
 
-    void RenderFrontend::ConstructSlatePass()
+    void RenderFrontend::ConstructSlatePass(const glm::vec2& rtSize)
     {
         NEPTUNE_PROFILE_ZONE
 
         m_RenderPasses.pop_back();
 
         auto pass = CreateSP<Render::SlatePass>();
-
+        pass->SetRTSize(rtSize);
         pass->SetDelegateDrawSlate(m_RenderDelegate.onDrawSlate);
         
         AddPass(pass);
