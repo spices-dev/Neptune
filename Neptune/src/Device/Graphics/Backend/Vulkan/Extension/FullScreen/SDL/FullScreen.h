@@ -6,7 +6,7 @@
 
 #pragma once
 
-#if defined(NP_GRAPHICS_VULKAN) && defined(NP_WINDOW_SDL)
+#if defined(NP_GRAPHICS_VULKAN) && defined(NP_WINDOW_SDL) && defined(NP_PLATFORM_WINDOWS)
 
 #include "Core/Core.h"
 #include "Device/Graphics/Backend/Vulkan/Extension/FullScreen.h"

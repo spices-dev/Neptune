@@ -6,7 +6,7 @@
 
 #include "Pchheader.h"
 
-#if defined(NP_GRAPHICS_VULKAN) && defined(NP_WINDOW_GLFW)
+#if defined(NP_GRAPHICS_VULKAN) && defined(NP_WINDOW_GLFW) && defined(NP_PLATFORM_WINDOWS)
 
 #include "FullScreen.h"
 
