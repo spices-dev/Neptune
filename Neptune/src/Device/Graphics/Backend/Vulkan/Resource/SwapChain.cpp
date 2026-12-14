@@ -91,7 +91,7 @@ namespace Neptune::Vulkan::Resource {
 			DEBUGUTILS_SETOBJECTNAME(*m_SwapChain, "SwapChain")
 		}
     	
-		if (GetContext().Get<IExtensions>()->GetContext()->Has<Extension::IHDR>())
+		if (GetContext().Get<IExtensions>()->GetContext()->Has<Extension::IHDR>() && property.format.colorSpace != VK_COLOR_SPACE_EXTENDED_SRGB_LINEAR_EXT)
 		{
 			VkHdrMetadataEXT                    meta {};
 			meta.sType                        = VK_STRUCTURE_TYPE_HDR_METADATA_EXT;

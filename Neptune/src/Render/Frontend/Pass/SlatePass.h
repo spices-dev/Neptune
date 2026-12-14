@@ -54,7 +54,7 @@ namespace Neptune::Render {
 		*
 		* @return Returns RenderPass.
 		*/
-		SP<RHI::RenderPass> GetRenderPass() { return m_RenderPass; }
+		SP<RHI::RenderPass> GetRenderPass() { return m_SlateRenderPass; }
 
 		/**
 		* @brief Set DelegateDrawSlate.
@@ -72,8 +72,11 @@ namespace Neptune::Render {
 		
 	private:
 
-		SP<RHI::RenderPass>      m_RenderPass;                     // @brief Slate RenderPass
-		glm::vec2                m_RTSize{ 100.0f, 100.0f };   // @brief FrameBuffer Attachment Size
-		DelegateDrawSlate        m_OnDelegateDrawSlate;            // @brief DelegateDrawSlate
+		SP<RHI::RenderPass>      m_SlateRenderPass;                    // @brief Slate RenderPass
+		SP<RHI::RenderPass>      m_SurfaceRenderPass;                  // @brief Surface RenderPass
+		SP<RHI::DescriptorList>  m_SurfaceDescriptorList;              // @brief Surface DescriptorList
+		SP<RHI::Pipeline>        m_SurfacePipeline;                    // @brief Surface Pipeline
+		glm::vec2                m_RTSize{ 100.0f, 100.0f };       // @brief FrameBuffer Attachment Size
+		DelegateDrawSlate        m_OnDelegateDrawSlate;                // @brief DelegateDrawSlate
 	};
 }

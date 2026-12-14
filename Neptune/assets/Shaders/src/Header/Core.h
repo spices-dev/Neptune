@@ -55,6 +55,9 @@ static const float  PI                            = 3.141592654f              ; 
 static const float  BIAS                          = 0.01f                     ;     /* @brief small blas.                                           */
 static const float  EPS                           = 1e-6f                     ;     /* @brief small eps.                                            */
 
+static const uint TRANSFER_SRGB                  = 0                         ;   /* @brief Transfer srgb.                                        */
+static const uint TRANSFER_LINEAR                = 1                         ;   /* @brief Transfer linear.                                      */
+	
 /*****************************************************************************************/
 
 
