@@ -67,7 +67,7 @@ FSOutput main(FSInput input)
     float4 image = bgImage.Sample(input.texCoord);
     
     FSOutput output;
-    output.outSceneColor = float4(push == TRANSFER_SRGB ? image.rgb : SRGBToLinear(image.rgb), image.a);
+    output.outSceneColor = float4(push == TRANSFER_SRGB ? image.rgb : SRGBToLinear(saturate(image.rgb)), image.a);
     return output;
 }
 
