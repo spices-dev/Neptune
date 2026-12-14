@@ -90,7 +90,7 @@ namespace Neptune::Vulkan {
             
             VkSemaphoreSubmitInfo                 waitInfo{};
             waitInfo.sType                      = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO;
-            waitInfo.stageMask                  = VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT;
+            waitInfo.stageMask                  = VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT;
             waitInfo.semaphore                  = item->GetImageSemaphore(frameId % MaxFrameInFlight);
 			
             infos.emplace_back(waitInfo);
