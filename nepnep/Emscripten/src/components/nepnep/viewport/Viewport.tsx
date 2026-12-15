@@ -9,7 +9,7 @@ export default function Viewport() {
             <div className='absolute w-full h-full flex p-[4px]'>
                 <NepnepCanvas></NepnepCanvas>
             </div>
-            <div className='absolute w-full h-full flex p-[8px]'>
+            <div className='absolute w-full h-full flex p-[8px] pointer-events-none'>
                 <ToolsBar></ToolsBar>
             </div>
         </div>

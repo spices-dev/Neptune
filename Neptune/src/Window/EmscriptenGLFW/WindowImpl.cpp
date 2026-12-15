@@ -46,7 +46,7 @@ namespace Neptune::EmscriptenGLFW {
         m_APIInterface->Hint();
 
         glfwWindowHint(GLFW_CLIENT_API, GLFW_NO_API);                               // @brief no OpenGL (use canvas2D)
-        glfwWindowHint(GLFW_SCALE_FRAMEBUFFER, GLFW_FALSE);                         // @brief make it not Hi DPI Aware (simplify rendering code a bit)
+        glfwWindowHint(GLFW_SCALE_FRAMEBUFFER, GLFW_TRUE);                          // @brief Hi DPI
 
         // Setting the association window <-> canvas
         emscripten_glfw_set_next_window_canvas_selector(HTMLCanvas.data());

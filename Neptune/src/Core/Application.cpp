@@ -120,10 +120,8 @@ namespace Neptune {
 
         const auto& window = Window::Instance();
 
-        if(window.IsWindowActive())
+        if(window.PollEvents())
         {
-            window.PollEvents();
-
             p->m_SystemManager->Run();
 
             NEPTUNE_PROFILE_FRAME

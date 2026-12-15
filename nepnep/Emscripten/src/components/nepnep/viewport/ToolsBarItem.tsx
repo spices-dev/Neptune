@@ -26,7 +26,7 @@ export default function ToolsBarItem({
     
     return (
         <div 
-            className='relative flex'
+            className='relative flex pointer-events-auto'
             ref={menuRef}
         >
             <button 

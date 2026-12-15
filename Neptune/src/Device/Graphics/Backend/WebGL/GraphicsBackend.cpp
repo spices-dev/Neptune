@@ -62,7 +62,7 @@ namespace Neptune::WebGL {
 	{
         NEPTUNE_PROFILE_ZONE
 
-		return nullptr;
+		return {};
 	}
 }
 

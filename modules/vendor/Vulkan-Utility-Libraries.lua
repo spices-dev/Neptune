@@ -24,9 +24,9 @@ if os.target() ~= "emscripten" then
     -- Library Dependencies
     module.libraries = {}
 
-end
+    -- Project
+    module.project = solution_root .. "/Neptune/vendor/Vulkan-Utility-Libraries"
 
--- Project
-module.project = solution_root .. "/Neptune/vendor/Vulkan-Utility-Libraries"
+end
 
 return module

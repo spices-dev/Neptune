@@ -66,7 +66,7 @@ namespace Neptune::WebGPU {
 		m_Context->Registry<Extension::ITextureAndSamplerLet>                         (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::ISubgroupUniformity>                           (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::ILinearIndexing>                               (Extension::EExtensionState::Extent);
-		m_Context->Registry<Extension::IImmediateAddressSpace>                        (Extension::EExtensionState::Core);
+		m_Context->Registry<Extension::IImmediateAddressSpace>                        (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IBufferView>                                   (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::ISwizzleAssignment>                            (Extension::EExtensionState::Extent);
 		m_Context->Registry<Extension::IFragmentDepth>                                (Extension::EExtensionState::Extent);

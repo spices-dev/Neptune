@@ -24,7 +24,7 @@ export default function SideBar({
     
     return (
         <div 
-            className='relative flex items-center justify-start'
+            className='relative flex items-center justify-start pointer-events-auto'
             ref={menuRef}
         >
             { !isOpen &&

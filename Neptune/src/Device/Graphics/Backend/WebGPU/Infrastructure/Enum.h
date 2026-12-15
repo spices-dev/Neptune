@@ -46,7 +46,7 @@ namespace Neptune::Graphic::Common {
     * @brief EInfrastructure Infrastructure DAG.
     */
     template<>
-    inline constexpr DirectedAcyclicGraph<EInfrastructure> s_InfrastructureDAG<EInfrastructure>{{
+    inline constexpr DirectedAcyclicGraph<WebGPU::EInfrastructure> s_InfrastructureDAG<WebGPU::EInfrastructure>{{
         { WebGPU::EInfrastructure::Instance,                      { WebGPU::EInfrastructure::Extensions } },
         { WebGPU::EInfrastructure::DebugUtilsObject,              { WebGPU::EInfrastructure::Instance } },
         { WebGPU::EInfrastructure::Adapter,                       { WebGPU::EInfrastructure::Instance } },

@@ -31,8 +31,8 @@ namespace Neptune::WebGPU {
     using ADSVFormat        = Graphic::Common::AccessibleInfrastructure<WGPUTextureFormat,   EAccessibleInfrastructure::DSVFormat>;
 
     using AInfrastructures = std::tuple<
-        ADevice::T
-        ARTVFormat::T
+        ADevice::T,
+        ARTVFormat::T,
         ADSVFormat::T
     >;
     

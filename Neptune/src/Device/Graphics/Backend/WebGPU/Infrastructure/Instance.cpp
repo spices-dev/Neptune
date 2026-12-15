@@ -37,12 +37,6 @@ namespace Neptune::WebGPU {
             NEPTUNE_LOG_CORE(E) << "Instance Limit not Satisfied";
             return;
         }
-        
-        if (!CheckWGSLFeatureRequirementsSatisfied())
-        {
-            NEPTUNE_LOG_CORE(E) << "WGSL Feature not Satisfied";
-            return;
-        }
 
         WGPUInstanceDescriptor                 descriptor{};
         descriptor.requiredFeatureCount      = m_Features.size();
@@ -52,6 +46,12 @@ namespace Neptune::WebGPU {
         m_Instance.CreateInstance(descriptor);
         
         DEBUGUTILS_SETOBJECTNAME(m_Instance, ToString())
+        
+        if (!CheckWGSLFeatureRequirementsSatisfied())
+        {
+            NEPTUNE_LOG_CORE(E) << "WGSL Feature not Satisfied";
+            return;
+        }
     }
 
     void Instance::ProcessEvents() const
