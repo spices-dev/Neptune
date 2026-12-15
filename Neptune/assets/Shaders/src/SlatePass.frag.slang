@@ -53,7 +53,7 @@ struct FSOutput
 float3 SRGBToLinear(float3 color)
 {
     float3 low  = color / 12.92f;
-    float3 high = pow((color + 0.055f) / 1.055f, float3(2.4f));
+    float3 high = pow(max((color + 0.055f) / 1.055f, 0.0f), float3(2.4f));
     float3 mask = step(float3(0.04045f), color);
 
     return lerp(low, high, mask);
@@ -67,7 +67,7 @@ FSOutput main(FSInput input)
     float4 image = bgImage.Sample(input.texCoord);
     
     FSOutput output;
-    output.outSceneColor = float4(push == TRANSFER_SRGB ? image.rgb : SRGBToLinear(saturate(image.rgb)), image.a);
+    output.outSceneColor = float4(push == TRANSFER_SRGB ? image.rgb : SRGBToLinear(image.rgb), image.a);
     return output;
 }
 
