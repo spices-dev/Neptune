@@ -43,6 +43,18 @@ solution.DefineCppExecutable("UnitTest", function()
 	debugenvs 
 	{}
 
+	-- The Solution Prebuild Commands.
+	prebuildcommands
+	{
+		vendor.PrebuildCommands()                                  -- PrebuildCommands: vendor
+	}
+
+	-- The Solution Postbuild Commands.
+	postbuildcommands
+	{
+		vendor.PostbuildCommands()                                 -- PostbuildCommands: vendor
+	}
+
 	-- The Solution Inherit from
 	solution.Uses("Neptune")                                       -- Dependency: Neptune
 
@@ -52,22 +64,13 @@ solution.DefineCppExecutable("UnitTest", function()
 		"googlemock",                          -- Dependency: googlemock
 	}
 
-	-- Configuration: Dlls.
-	filter "files:**.dll"
-
-		-- Build Action: Copy
-        buildaction "Copy"
-
 	-- Platform: Windows
 	filter "system:windows"
-		
-		-- Windows Specific DLLs.
-		files 
+
+		-- Windows Specific Debug Environment.
+		debugenvs
 		{
-			vendor.DirectX12AgilitySDK.dynamic_libraries,         -- DLL: DirectX12AgilitySDK
-			vendor.WinPixEventRuntime.dynamic_libraries,          -- DLL: WinPixEventRuntime
-			vendor.ffmpeg.dynamic_libraries,                      -- DLL: ffmpeg
-			vendor.RenderDoc.dynamic_libraries,                   -- DLL: RenderDoc
+			"VK_ADD_DRIVER_FILES=%{cfg.targetdir}/lvp_icd.x86_64.json",    -- Vulkan ICD Driver: lavapipe
 		}
 
 		-- Windows Specific Additional External Include Folder.
@@ -93,12 +96,6 @@ solution.DefineCppExecutable("UnitTest", function()
 	-- Platform: Linux
 	filter "system:linux"
 
-		-- Linux Specific DLLs.
-		files 
-		{
-			vendor.RenderDoc.dynamic_libraries,                   -- DLL: RenderDoc
-		}
-
 		-- Linux Specific Additional External Include Folder.
 		externalincludedirs
 		{}
@@ -122,12 +119,6 @@ solution.DefineCppExecutable("UnitTest", function()
 	-- Platform: MacOS
 	filter "system:macosx"
 
-		-- MacOS Specific DLLs.
-		files 
-		{
-			vendor.RenderDoc.dynamic_libraries,                   -- DLL: RenderDoc
-		}
-
 		-- MacOS Specific Additional External Include Folder.
 		externalincludedirs
 		{}
@@ -150,10 +141,6 @@ solution.DefineCppExecutable("UnitTest", function()
 
 	-- Platform: Emscripten
 	filter "system:emscripten"
-
-		-- Emscripten Specific DLLs.
-		files 
-		{}
 
 		-- Emscripten Specific Additional External Include Folder.
 		externalincludedirs
@@ -188,10 +175,6 @@ solution.DefineCppExecutable("UnitTest", function()
 
 	-- Platform: Android
 	filter "system:android"
-
-		-- Android Specific DLLs.
-		files 
-		{}
 
 		-- Android Specific Additional External Include Folder.
 		externalincludedirs

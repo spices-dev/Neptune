@@ -34,15 +34,15 @@ if os.target() == "windows" then
         "swscale",                                                                            -- Library: swscale
     }
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/avcodec-62.dll",                   -- Library: avcodec
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/avdevice-62.dll",                  -- Library: avdevice
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/avfilter-11.dll",                  -- Library: avfilter
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/avformat-62.dll",                  -- Library: avformat
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/avutil-60.dll",                    -- Library: avutil
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/swresample-6.dll",                 -- Library: swresample
-        solution_root .. "/Neptune/vendor/ffmpeg/win64/bin/swscale-9.dll",                    -- Library: swscale
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/avcodec-62.dll" "%{cfg.targetdir}"',               -- Library: avcodec
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/avdevice-62.dll" "%{cfg.targetdir}"',              -- Library: avdevice
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/avfilter-11.dll" "%{cfg.targetdir}"',              -- Library: avfilter
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/avformat-62.dll" "%{cfg.targetdir}"',              -- Library: avformat
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/avutil-60.dll" "%{cfg.targetdir}"',                -- Library: avutil
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/swresample-6.dll" "%{cfg.targetdir}"',             -- Library: swresample
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/ffmpeg/win64/bin/swscale-9.dll" "%{cfg.targetdir}"',                -- Library: swscale
     }
 
 end

@@ -28,10 +28,10 @@ if os.target() == "windows" then
         "d3dcompiler",                                                                              -- Library: d3dcompiler
     }
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/Microsoft.Direct3D.D3D12/build/native/bin/x64/D3D12Core.dll",         -- Library: D3D12Core
-        solution_root .. "/Neptune/vendor/Microsoft.Direct3D.D3D12/build/native/bin/x64/d3d12SDKLayers.dll",    -- Library: d3d12SDKLayers
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/Microsoft.Direct3D.D3D12/build/native/bin/x64/D3D12Core.dll" "%{cfg.targetdir}"',           -- Library: D3D12Core
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/Microsoft.Direct3D.D3D12/build/native/bin/x64/d3d12SDKLayers.dll" "%{cfg.targetdir}"',      -- Library: d3d12SDKLayers
     }
 
 end

@@ -28,9 +28,9 @@ if os.target() == "windows" then
         "WinPixEventRuntime",                                                                       -- Library: WinPixEventRuntime
     }
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/PixEvents/lib/x64/WinPixEventRuntime.dll",                -- Library: WinPixEventRuntime
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/PixEvents/lib/x64/WinPixEventRuntime.dll" "%{cfg.targetdir}"',              -- Library: WinPixEventRuntime
     }
 
 end

@@ -18,27 +18,27 @@ module.includes = {
 
 if os.target() == "windows" then
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/RenderDoc/bin/x64/renderdoc.dll",                         -- Library: RenderDoc
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/RenderDoc/bin/x64/renderdoc.dll" "%{cfg.targetdir}"',          -- Library: RenderDoc
     }
 
 end
 
 if os.target() == "linux" then
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/RenderDoc/bin/linux/librenderdoc.so",                     -- Library: RenderDoc
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/RenderDoc/bin/linux/librenderdoc.so" "%{cfg.targetdir}"',      -- Library: RenderDoc
     }
 
 end
 
 if os.target() == "macosx" then
 
-    -- Dynamic Library Dependencies
-    module.dynamic_libraries = {
-        solution_root .. "/Neptune/vendor/RenderDoc/bin/linux/librenderdoc.so",                     -- Library: RenderDoc
+    -- Pre Build Commands
+    module.prebuild_commands = {
+        '{COPYFILE} "' .. solution_root .. '/Neptune/vendor/RenderDoc/bin/linux/librenderdoc.so" "%{cfg.targetdir}"',      -- Library: RenderDoc
     }
 
 end

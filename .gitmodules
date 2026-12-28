@@ -76,3 +76,6 @@
 [submodule "Neptune/vendor/SDL"]
 	path = Neptune/vendor/SDL
 	url = https://github.com/spices-lib/SDL.git
+[submodule "Neptune/vendor/lavapipe"]
+	path = Neptune/vendor/lavapipe
+	url = https://github.com/spices-lib/lavapipe.git

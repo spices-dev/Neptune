@@ -10,7 +10,8 @@ local PROPERTIES = {
     includes           = true,
     library_dirs       = true,
     libraries          = true,
-    dynamic_libraries  = true,
+    prebuild_commands  = true,
+    postbuild_commands = true,
     project            = true,
 }
 
@@ -21,18 +22,19 @@ local PROPERTIES = {
 -- @return Returns new module.
 module.NewModule = function(name)
 
-    local new_module      = {
-        includes          = {},
-        library_dirs      = {},
-        libraries         = {},
-        dynamic_libraries = {},
+    local new_module       = {
+        includes           = {},
+        library_dirs       = {},
+        libraries          = {},
+        prebuild_commands  = {},
+        postbuild_commands = {},
     }
 
     setmetatable(new_module, {
         __newindex = function(t, key, value)
             if not PROPERTIES[key] then
                 error(string.format(
-                    "[vendor:%s] Unknown Property: '%s', Allowed Properties:[includes, library_dirs, libraries, dynamic_libraries, project]",
+                    "[vendor:%s] Unknown Property: '%s', Allowed Properties:[includes, library_dirs, libraries, prebuild_commands, postbuild_commands, project]",
                     name, key
                 ), 2)
             end

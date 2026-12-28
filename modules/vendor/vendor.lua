@@ -33,6 +33,7 @@ local module                          = {
     ["Vulkan_Headers"]                = loadfile(current_dir .. "Vulkan-Headers.lua")(),                               -- Third Party: Vulkan-Headers
     ["Vulkan_Utility_Libraries"]      = loadfile(current_dir .. "Vulkan-Utility-Libraries.lua")(),                     -- Third Party: Vulkan-Utility-Libraries
     ["volk"]                          = loadfile(current_dir .. "volk.lua")(),                                         -- Third Party: volk
+    ["lavapipe"]                      = loadfile(current_dir .. "lavapipe.lua")(),                                     -- Third Party: lavapipe
     ["WinPixEventRuntime"]            = loadfile(current_dir .. "WinPixEventRuntime.lua")(),                           -- Third Party: WinPixEventRuntime
     ["metal_cpp"]                     = loadfile(current_dir .. "metal-cpp.lua")(),                                    -- Third Party: metal-cpp
     ["AdaptiveCpp"]                   = loadfile(current_dir .. "AdaptiveCpp.lua")(),                                  -- Third Party: AdaptiveCpp
@@ -69,6 +70,60 @@ module.LoadThirdPartyProjects = function()
     end
     
     group ""
+
+end
+
+-- @brief Get Prebuild Commands.
+module.PrebuildCommands = function()
+
+    local list = {}
+
+    for name, third_party in pairs(module) do
+
+        if type(third_party) ~= "table" then
+
+            goto continue
+            
+        end
+
+        if third_party.prebuild_commands then
+
+            table.insert(list, third_party.prebuild_commands)
+
+        end
+
+        ::continue::
+
+    end
+
+    return list
+
+end
+
+-- @brief Get Postbuild Commands.
+module.PostbuildCommands = function()
+
+    local list = {}
+
+    for name, third_party in pairs(module) do
+
+        if type(third_party) ~= "table" then
+
+            goto continue
+            
+        end
+
+        if third_party.postbuild_commands then
+
+            table.insert(list, third_party.postbuild_commands)
+
+        end
+
+        ::continue::
+
+    end
+
+    return list
 
 end
 
