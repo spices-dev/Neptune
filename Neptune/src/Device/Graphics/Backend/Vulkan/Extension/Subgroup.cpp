@@ -34,7 +34,7 @@ namespace Neptune::Vulkan::Extension {
         NEPTUNE_LOG_CORE(I) << "Subgroup [ subgroupSize ] : " << m_SubgroupProperties.subgroupSize;
         NEPTUNE_LOG_CORE(I) << "Subgroup [ supportedOperations ] : " << m_SubgroupProperties.supportedOperations;
         
-        if (m_SubgroupProperties.subgroupSize < 32)
+        if (m_SubgroupProperties.subgroupSize < 8)
         {
             return false;
         }

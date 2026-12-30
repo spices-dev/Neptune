@@ -56,7 +56,7 @@ namespace Neptune::Vulkan::Extension {
         
         NEPTUNE_LOG_CORE(I) << "SubgroupSizeControl [ minSubgroupSize ] : " << m_SubgroupSizeControlProperties.minSubgroupSize;
         
-        if (m_SubgroupSizeControlProperties.minSubgroupSize < 32)
+        if (m_SubgroupSizeControlProperties.minSubgroupSize < 8)
         {
             return false;
         }

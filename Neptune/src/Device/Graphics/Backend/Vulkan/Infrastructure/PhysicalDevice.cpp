@@ -204,13 +204,9 @@ namespace Neptune::Vulkan {
 					if (extension->GetState() == Extension::EExtensionState::Core)
 					{
 						coreSatisfied = false;
-						
-						NEPTUNE_LOG_CORE(E) << "Device Extension Required: [ " << name << " ], Which is not satisfied with device: " << properties.deviceName;
 					}
-					else
-					{
-						NEPTUNE_LOG_CORE(W) << "Device Extension Required: [ " << name << " ], Which is not satisfied with device: " << properties.deviceName;
-					}
+
+					NEPTUNE_LOG_CORE(W) << "Device Extension Required: [ " << name << " ], Which is not satisfied with device: " << properties.deviceName;
     				
 					satisfy = false;
 				}
@@ -253,13 +249,9 @@ namespace Neptune::Vulkan {
 				if (extension->GetState() == Extension::EExtensionState::Core)
 				{
 					coreSatisfied = false;
-					
-					NEPTUNE_LOG_CORE(E) << "Device Property Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				}
-				else
-				{
-					NEPTUNE_LOG_CORE(W) << "Device Property Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
+
+				NEPTUNE_LOG_CORE(W) << "Device Property Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				
 				removedExtension.emplace_back(e);
 			}
@@ -297,13 +289,9 @@ namespace Neptune::Vulkan {
 				if (extension->GetState() == Extension::EExtensionState::Core)
 				{
 					coreSatisfied = false;
+				}
 
-					NEPTUNE_LOG_CORE(E) << "Device Feature Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
-				else
-				{
-					NEPTUNE_LOG_CORE(W) << "Device Feature Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
+				NEPTUNE_LOG_CORE(W) << "Device Feature Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				
 				removedExtension.emplace_back(e);
 			}
@@ -349,13 +337,9 @@ namespace Neptune::Vulkan {
 				if (extension->GetState() == Extension::EExtensionState::Core)
 				{
 					coreSatisfied = false;
+				}
 
-					NEPTUNE_LOG_CORE(E) << "Device Surface Capabilities Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
-				else
-				{
-					NEPTUNE_LOG_CORE(W) << "Device Surface Capabilities Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
+				NEPTUNE_LOG_CORE(W) << "Device Surface Capabilities Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				
 				removedExtension.emplace_back(e);
 			}
@@ -387,13 +371,9 @@ namespace Neptune::Vulkan {
 				if (extension->GetState() == Extension::EExtensionState::Core)
 				{
 					coreSatisfied = false;
+				}
 
-					NEPTUNE_LOG_CORE(E) << "Device Queue Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
-				else
-				{
-					NEPTUNE_LOG_CORE(W) << "Device Queue Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
+				NEPTUNE_LOG_CORE(W) << "Device Queue Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				
 				removedExtension.emplace_back(e);
 			}
@@ -439,13 +419,9 @@ namespace Neptune::Vulkan {
 				if (extension->GetState() == Extension::EExtensionState::Core)
 				{
 					coreSatisfied = false;
+				}
 
-					NEPTUNE_LOG_CORE(E) << "Device Surface Formats Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
-				else
-				{
-					NEPTUNE_LOG_CORE(W) << "Device Surface Formats Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
-				}
+				NEPTUNE_LOG_CORE(W) << "Device Surface Formats Required: [ " << Vulkan::ToString(e) << " ], Which is not satisfied";
 				
 				removedExtension.emplace_back(e);
 			}
