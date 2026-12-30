@@ -619,6 +619,7 @@ namespace Neptune::Vulkan {
 
 		SwapChainProperty                       property{};
 		property.capabilities                 = capabilities.surfaceCapabilities;
+		property.capabilities.maxImageCount   = std::max(property.capabilities.minImageCount, property.capabilities.maxImageCount);
 
 		if (property.capabilities.currentExtent.width != std::numeric_limits<uint32_t>::max())
 		{
