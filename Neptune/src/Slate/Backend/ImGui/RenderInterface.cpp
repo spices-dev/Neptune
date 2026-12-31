@@ -144,8 +144,8 @@ namespace Neptune::imgui {
 		init_info.DescriptorPool                                              = context->Get<ADescriptorPool>();
 		init_info.PipelineInfoMain.Subpass                                    = 0;
 		init_info.PipelineInfoForViewports.SwapChainImageUsage                = context->Get<ASwapChainImageUsage>();
-		init_info.MinImageCount                                               = std::min(2u, Neptune::MaxFrameInFlight);
-		init_info.ImageCount                                                  = std::min(2u, Neptune::MaxFrameInFlight);
+		init_info.MinImageCount                                               = std::max(2u, Neptune::MaxFrameInFlight);
+		init_info.ImageCount                                                  = std::max(2u, Neptune::MaxFrameInFlight);
 		init_info.PipelineInfoMain.MSAASamples                                = context->Get<AMSAASamples>();
 		init_info.Allocator                                                   = context->Get<AAllocator>();
 		init_info.CheckVkResultFn                                             = context->Get<ACheckResultFn>();
